@@ -1,8 +1,8 @@
 {
-  "version": "2.4.4",
-  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.4/xuezhi-2.4.4-windows-x64.zip",
-  "filename": "xuezhi-2.4.4-windows-x64.zip",
-  "size": 339589675,
-  "sha256": "35531204e5aaa754e94c70ae5e85a806a75744c753f82a91232c04a1e9ef109b",
-  "notes": "修正检查更新提示和旧包回退链接。"
+  "version": "2.4.5",
+  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.5/xuezhi-2.4.5-windows-x64.zip",
+  "filename": "xuezhi-2.4.5-windows-x64.zip",
+  "size": 339271594,
+  "sha256": "ba209afe834a4885bc215d7267c3f9b56d94cb20e17d699618aea495c1078d70",
+  "notes": "重校高数和线代每日题难度，新增 39 个题目模板，章节选题按固有难度自适应。"
 }
