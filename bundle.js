@@ -7361,16 +7361,9 @@ function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   var aside = document.querySelector('aside');
   if (!aside || document.getElementById('navToggle')) return;
-  var button = document.createElement('button');
-  button.id = 'navToggle';
-  button.type = 'button';
-  button.className = 'nav-toggle';
-  button.setAttribute('aria-label', '打开导航菜单');
-  button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-controls', 'siteNav');
-  button.innerHTML = '<span></span><span></span><span></span>';
-  aside.setAttribute('id', 'siteNav');
-  aside.appendChild(button);
+  var button = document.getElementById('navToggle');
+  if (!button) return;
+  if (!aside.id) aside.setAttribute('id', 'siteNav');
 
   function close() {
     aside.classList.remove('nav-open');
@@ -7403,7 +7396,7 @@ function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
 
 ;
 /* build-info.js */
-if (typeof window !== 'undefined') window.__XUEZHI_BUILD__ = "2394c16c0503";
+if (typeof window !== 'undefined') window.__XUEZHI_BUILD__ = "69f3e9cc3471";
 
 ;
 /* app.js */
