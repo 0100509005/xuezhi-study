@@ -1,7 +1,8 @@
 {
-  "version": "2.2.9",
-  "downloadUrl": "https://jyz000001-1537671924.cos.ap-guangzhou.myqcloud.com/xuezhi-2.2.9-windows-x64.zip",
-  "filename": "xuezhi-2.2.9-windows-x64.zip",
-  "size": 296567764,
-  "sha256": "b84e57bef5dfee286a3b31ffc3a5c1295541f180439e17d3a3d3207c9e83b242"
+  "version": "2.4.4",
+  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.4/xuezhi-2.4.4-windows-x64.zip",
+  "filename": "xuezhi-2.4.4-windows-x64.zip",
+  "size": 339589675,
+  "sha256": "35531204e5aaa754e94c70ae5e85a806a75744c753f82a91232c04a1e9ef109b",
+  "notes": "修正检查更新提示和旧包回退链接。"
 }
