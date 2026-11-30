@@ -1,1 +1,0 @@
-applyTextbookNotation();

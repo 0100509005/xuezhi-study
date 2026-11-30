@@ -1,0 +1,194 @@
+/* style.css */
+:root{--ink:#233d37;--green:#256956;--muted:#7b8580;--line:#e3e7df;--paper:#f7f8f3;--accent:#dfead8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 'Microsoft YaHei',system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b99557;outline-offset:4px}aside{width:248px;background:#fcfcf8;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;padding:32px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700;padding:0 12px 36px}.brand>span:first-child{background:var(--green);color:white;font-family:serif;border-radius:9px;width:36px;height:36px;text-align:center;font-size:25px}.edition{font-size:10px;border:1px solid #dce3d7;padding:1px 5px;color:var(--muted);font-weight:400;border-radius:4px}.nav-label{font-size:11px;letter-spacing:2px;color:#91998e;margin:22px 14px 9px}.nav{display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:8px;margin:3px 0;font-size:13px}.nav.active{background:#e6eee1;color:var(--green);font-weight:600}.nav:hover{background:#eef2e9}.nav span{flex:1}.nav small{font-size:9px;color:#8e9589}.nav b{font-size:11px;font-weight:400}.sidebar-note{margin-top:auto;padding:20px 12px 0;font-size:12px}.sidebar-note p{font-size:10px;color:var(--muted)}.dot{display:inline-block;background:#8aa77b;width:6px;height:6px;border-radius:50%;margin-right:6px}main{margin-left:248px;padding:30px 5vw 60px;max-width:1600px}.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;padding-bottom:24px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:600;margin:35px 0 10px}h1,h2,h3,p{margin-top:0}h1{font-family:'Noto Serif SC',serif;font-size:38px;line-height:1.5;font-weight:600;letter-spacing:1px;margin-bottom:12px}h2{font-size:21px;font-weight:600}h3{font-size:18px;font-weight:600}.muted{color:var(--muted)}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:10px 0 28px}.hero p{color:var(--muted);max-width:510px;font-size:14px}.hero-art{height:230px;position:relative;border:1px solid #dde5d6;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#eef2e5,#e0e9d8);display:flex;align-items:center;justify-content:center}.hero-art svg{width:100%;height:100%}.art-label{position:absolute;bottom:15px;left:24px;font-size:11px;color:#71816b;letter-spacing:2px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 17px}.section-head h2{margin:0}.section-head span{font-size:12px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.course-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;transition:transform .2s,border-color .2s;display:block}.course-card:hover{transform:translateY(-3px);border-color:#94b19a}.card-top{display:flex;justify-content:space-between;align-items:start}.symbol{font-family:serif;font-size:33px;color:var(--green);background:#edf2e6;border-radius:9px;width:54px;height:54px;display:grid;place-items:center}.badge{font-size:10px;border-radius:5px;padding:3px 8px;background:#edf2e6;color:#66805b}.course-card h3{margin:18px 0 6px}.course-card p{font-size:13px;color:var(--muted);margin:0 0 21px}.card-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--green);border-top:1px solid #edf0e8;padding-top:14px}.progress{height:4px;background:#edf0e8;border-radius:3px;margin-bottom:12px;overflow:hidden}.progress span{height:100%;display:block;background:#719b78}.waiting{background:#f9faf6}.waiting .symbol{color:#909b90;background:#eef0ea}.principle{margin-top:28px;display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:22px;font-size:12px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;border:0;padding:10px 20px;border-radius:7px;cursor:pointer;font-size:13px;gap:8px}.btn.secondary{background:#edf1e7;color:var(--green)}.btn:hover{filter:brightness(.94)}.crumb{font-size:12px;color:var(--muted);margin:24px 0}.course-description{max-width:680px;color:var(--muted)}.tools{display:flex;gap:12px;align-items:center;margin:25px 0}.tools input{background:white;border:1px solid var(--line);border-radius:7px;padding:10px 15px;width:min(100%,350px);color:var(--ink)}.chapter{margin:22px 0}.chapter-title{font-size:13px;letter-spacing:1px;color:var(--muted);margin:20px 0 10px}.lesson-row{background:white;border:1px solid var(--line);border-radius:9px;margin:9px 0;padding:17px 20px;display:flex;align-items:center;gap:18px}.lesson-row:hover{border-color:#8ba68a}.lesson-number{font-size:12px;color:#a0aa9b}.lesson-row strong{font-size:15px;font-weight:500}.lesson-row p{font-size:12px;color:var(--muted);margin:3px 0 0}.lesson-row .state{margin-left:auto;white-space:nowrap;font-size:11px;color:var(--green)}.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:26px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:20px}.concept-lead{font-family:'Noto Serif SC',serif;font-size:23px;line-height:1.8;margin:12px 0}.label{font-size:11px;letter-spacing:2px;color:#7c9471}.example{border-left:3px solid #aac49a;padding:2px 0 2px 18px;color:#5d6c60;margin:24px 0;font-size:14px}.formula{font-family:Cambria,'Times New Roman',serif;font-size:23px;background:#f4f6ee;border-radius:7px;padding:18px;text-align:center;margin:18px 0;overflow-wrap:anywhere}.condition{font-size:12px;color:var(--muted)}details{border-top:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-size:14px;color:var(--green)}details p{font-size:14px;margin:14px 0 0;line-height:1.9}.misconception{background:#fbf6e9;color:#887247;border-radius:7px;padding:14px 17px;font-size:13px;margin-top:20px}.choice{display:block;width:100%;text-align:left;padding:12px 16px;margin:9px 0;border:1px solid var(--line);background:white;border-radius:7px;cursor:pointer;color:var(--ink)}.choice:hover{background:#f4f6ee}.choice.selected{border-color:var(--green);background:#edf4e9}.feedback{border-radius:7px;padding:15px;background:#f8f0df;font-size:13px;margin:15px 0}.feedback.correct{background:#eaf3e5}.right-panel{font-size:13px}.right-panel .panel{padding:20px;position:sticky;top:25px}.right-panel a{display:block;color:var(--green);padding:7px 0}.right-panel p{font-size:12px;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap}.empty{text-align:center;padding:65px 25px}.empty .symbol{margin:0 auto 24px;width:80px;height:80px;font-size:45px}.empty p{color:var(--muted);max-width:500px;margin:15px auto 25px;font-size:14px}.pill{font-size:11px;color:var(--green);background:#edf3e7;padding:4px 9px;border-radius:20px}.no-result{padding:30px;color:var(--muted)}@media(min-width:1500px){main{padding-left:80px;padding-right:80px}}@media(max-width:1050px){aside{width:210px;padding-left:12px;padding-right:12px}main{margin-left:210px;padding:24px 30px}.hero{grid-template-columns:1fr}.hero-art{height:170px}.lesson-layout{grid-template-columns:1fr}.right-panel .panel{position:static}}@media(max-width:700px){aside{position:static;width:100%;padding:15px 18px;border-right:0;border-bottom:1px solid var(--line);display:block}.brand{padding:0 0 10px;font-size:21px}.nav-label,.sidebar-note,aside .nav[data-nav=chemistry],aside .nav[data-nav=computer]{display:none}.nav{display:inline-flex;padding:7px 9px;margin:0;font-size:11px;gap:6px}.nav b{display:none}main{margin-left:0;padding:20px}.topline{font-size:10px}h1{font-size:30px}.hero{gap:10px;padding-bottom:8px}.hero-art{height:140px}.cards{grid-template-columns:1fr;gap:13px}.course-card{padding:20px}.principle{flex-wrap:wrap}.panel{padding:20px}.concept-lead{font-size:20px}.lesson-row{padding:14px 12px;gap:10px}.lesson-row strong{font-size:14px}.lesson-row .state{font-size:10px}.tools{flex-wrap:wrap}.empty{padding:40px 10px}}
+/* 品牌图标：矢量书本 + 对勾，替代原来的“知”字 */
+.brand>span:first-child{display:flex;align-items:center;justify-content:center}
+.brand-mark svg{width:30px;height:30px;display:block}
+
+/* course.css */
+.course-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:23px 0;overflow-x:auto;white-space:nowrap}.course-tabs a{padding:11px 17px;border-bottom:2px solid transparent;font-size:13px;color:var(--muted)}.course-tabs a:hover{color:var(--green)}.course-tabs a.selected{border-bottom-color:var(--green);color:var(--green);font-weight:600}.update-strip{display:flex;align-items:center;gap:14px;margin-top:25px;padding:17px 20px;background:#eef3e7;border:1px solid #e0e8d7;border-radius:9px;font-size:12px}.update-strip>span:nth-child(2){flex:1}.scope-filter{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.scope-filter .condition{margin-left:8px}.chip{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px}.chip.selected{background:#e4eddd;border-color:#a1b592;color:var(--green)}.chapter-title{color:var(--green);font-weight:600;font-size:15px;margin-bottom:5px}.chapter-desc{font-size:12px;color:var(--muted);margin-bottom:14px}.source-links{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}.source-links a{display:block;font-size:12px;line-height:1.8;color:var(--green);margin:8px 0;overflow-wrap:anywhere}.source-links p{margin-top:12px;margin-bottom:0}.code-formula{font:16px/1.9 Consolas,'Microsoft YaHei',monospace;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#203a32;color:#edf4e7;border-radius:9px;padding:20px;overflow:auto;font:13px/1.8 Consolas,monospace;margin:20px 0 0;max-width:100%;tab-size:4}.lesson-layout>div{min-width:0}.right-panel hr{border:0;border-top:1px solid var(--line);margin:18px 0}.steps{font-size:14px;padding-left:24px;margin-top:20px}.steps li{margin:10px 0}.summary-strip{display:flex;gap:24px;flex-wrap:wrap;padding:18px 24px;background:#eaf0e2;border-radius:8px;margin:20px 0 13px;font-size:12px}.summary-strip strong{font-size:22px;font-weight:500;margin-right:5px;color:var(--green)}select{background:white;border:1px solid var(--line);border-radius:7px;padding:11px 13px;font:13px 'Microsoft YaHei',sans-serif;color:var(--ink)}.source-origin{font-size:12px;color:var(--muted);margin:0 0 23px;overflow-wrap:anywhere}.notice{font-size:13px;padding:17px 20px;background:#edf2e6;border-radius:8px;margin:18px 0;line-height:1.9}.notice a{display:block;margin-top:8px;color:var(--green)}.material-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.material-card h3{font-size:17px;overflow-wrap:anywhere}.material-card>p{font-size:13px;color:var(--muted)}.file-path{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:5px;background:#f6f8f1;font:12px/1.6 Consolas,monospace;color:var(--ink);margin:10px 0}.source-focus{outline:2px solid #9fb78e;scroll-margin-top:25px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f3f6ed;font-weight:500}aside{overflow-y:auto}.sidebar-note{padding-top:30px}.lesson-row>div{min-width:0}.lesson-row p{overflow-wrap:anywhere}.tools input{min-width:0}.material-card .btn{margin-top:10px}@media(max-width:700px){.desktop-only{display:none!important}.course-tabs a{padding:10px 12px;font-size:12px}.update-strip{flex-wrap:wrap;gap:8px}.update-strip>span:nth-child(2){flex-basis:70%}.update-strip>span:last-child{margin-left:auto}.scope-filter .condition{margin-left:0;flex-basis:100%}.material-top{align-items:flex-start;flex-direction:column}.summary-strip{gap:15px;padding:16px}.summary-strip strong{font-size:20px}pre{font-size:12px;padding:15px}.code-formula{font-size:14px}.source-focus{scroll-margin-top:15px}.lesson-row .state{white-space:normal;min-width:40px;text-align:right}.lesson-row{align-items:flex-start}.tools select{max-width:100%}.panel h2{font-size:19px}}
+
+.source-text{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 system-ui;padding:16px;background:#f6f7f3;border-radius:8px}.course-tabs{flex-wrap:wrap}aside{overflow-y:auto}
+
+/* practice.css */
+.lesson-purpose{font-size:15px;color:#637568;margin:9px 0 24px}.lesson-steps{font-size:14px;line-height:1.9;margin:12px 0 0;padding-left:22px}.lesson-steps li{padding-left:4px;margin:4px 0}.practice-panel{scroll-margin-top:20px}.practice-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.practice-heading h2{font-family:'Noto Serif SC',serif;font-size:22px;margin:8px 0 4px}.practice-heading p{margin:0}.practice-heading button{white-space:nowrap}.practice-hint{background:#f2f5ec;border-radius:7px;color:#687a67;font-size:12px;padding:10px 14px;margin:18px 0 6px}.practice-question{padding:24px 0 20px;border-bottom:1px solid var(--line)}.practice-question:last-child{border-bottom:0}.practice-number{font-size:12px;color:#73916a;letter-spacing:1px;font-weight:600}.practice-number span{font-weight:400;letter-spacing:0;color:#8a9787;margin-left:7px}.practice-question h3{font-size:16px;line-height:1.75;margin:9px 0 14px;overflow-wrap:anywhere}.practice-question .choice{font-size:13px;line-height:1.65}.practice-question .choice:disabled{cursor:default;opacity:1}.practice-question .choice:disabled:not(.selected){color:#738077}.practice-feedback:focus{outline:0}.practice-feedback .feedback{margin:12px 0 4px}.text-button{border:0;background:none;color:var(--green);padding:8px 0;cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:3px}.practice-result{margin:18px 0 0;padding:15px 18px;border-radius:7px;background:#fbf4e4;color:#78643e;font-size:13px}.practice-result.passed{background:#e8f2e4;color:#37694d}.practice-mistakes{margin-top:20px}.mistake-snapshot{font-size:13px;margin:14px 0 0;padding:15px;background:#faf8ef;border-radius:7px;overflow-wrap:anywhere}.mistake-snapshot p{font-size:12px;margin:8px 0 0;color:#697568}.mistake-snapshot strong{font-weight:600}.practice-panel details>p.condition{font-size:12px;color:var(--muted)}@media(max-width:700px){.practice-heading{flex-direction:column;gap:12px}.practice-heading h2{font-size:20px}.practice-heading button{width:100%}.practice-question h3{font-size:15px}.practice-question .choice{padding:11px 12px}.lesson-purpose{font-size:14px}}
+
+/* beginner.css */
+.beginner-guide{line-height:1.9}.beginner-guide h2{font-family:'Noto Serif SC',serif;font-size:20px;margin:28px 0 12px}.beginner-guide>.pill+h2{margin-top:14px}.beginner-guide .concept-lead{font-size:18px;line-height:1.9;margin-top:10px}.knowledge-bridge{background:#f2f5ec;border-left:3px solid #91aa7d;padding:14px 17px;font-size:14px;border-radius:0 7px 7px 0}.knowledge-bridge strong{color:#44664e}.beginner-guide .formula{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:17px;line-height:1.9;margin-bottom:0}.beginner-guide .code-formula{font-size:14px}.notation-wrap{margin:0 0 24px}.notation-table{font-size:13px;width:100%;table-layout:fixed}.notation-table caption{text-align:left;padding:12px 10px;color:#66755f;font-size:12px}.notation-table th,.notation-table td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;padding:11px 12px;line-height:1.85}.notation-table thead th:first-child{width:27%}.notation-table tbody th{text-align:left;font-weight:500;color:#365d46;background:#f6f8f1}.teaching-steps{font-size:14px;padding-left:22px;margin:10px 0 18px;line-height:1.95}.teaching-steps li{padding-left:4px;margin:9px 0}.worked-example{background:#faf8ef;border:1px solid #e8e4d5;border-radius:10px;padding:1px 20px 6px;margin:24px 0}.worked-example h2{margin-top:18px}.beginner-guide .misconception{font-size:14px}.understanding-check{margin:23px 0 8px}.understanding-check summary{line-height:1.8;font-size:14px}.understanding-check p{font-size:14px;line-height:1.9}.source-note{margin-top:25px}@media(max-width:700px){.beginner-guide h2{font-size:19px}.beginner-guide .concept-lead{font-size:17px}.beginner-guide .formula{font-size:15px}.beginner-guide .code-formula{font-size:13px}.notation-table{font-size:12px}.notation-table th,.notation-table td{padding:9px 8px}.notation-table thead th:first-child{width:31%}.worked-example{padding-left:13px;padding-right:13px}.knowledge-bridge{padding:12px 13px}}
+
+/* detail-ui.css */
+.study-mode{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:11px 14px;background:#edf3ea;border:1px solid #d8e6d6;border-radius:10px}.study-mode-label{font-weight:600;color:#345d45;font-size:14px;margin-right:6px}.study-mode button{font:inherit;font-size:13px;padding:6px 16px;border:1px solid #d2ddd0;border-radius:7px;color:#45604c;background:#fff;cursor:pointer}.study-mode button.selected{background:#325c46;border-color:#325c46;color:#fff}.study-mode button:focus-visible{outline:3px solid #86ad87;outline-offset:2px}.study-mode-hint{font-size:12px;color:#5b6f5d;margin-left:4px}.study-detail[hidden]{display:none!important}.study-detail h2{margin:10px 0 18px}.detail-step{display:flex;gap:14px;padding:15px 0;border-top:1px solid #e3eadf}.detail-step-number{font-size:12px;font-weight:600;color:#6a8e70;padding-top:3px}.detail-step h3{font-size:16px;margin:0 0 7px}.detail-step p{font-size:14px;line-height:1.9;margin:0}.detail-references{margin-top:15px;padding:16px;background:#f3f7f0;border-radius:8px;font-size:13px}.detail-references p{margin:5px 0 8px;line-height:1.7;color:#5a6d5e}.detail-references a{display:block;margin-top:8px;color:#236342}.study-detail-pending p{line-height:1.8}.study-detail-pending{border-style:dashed}@media(max-width:850px){.study-mode-hint{width:100%;margin-left:0}}
+
+/* math-typesetting.css */
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.08em;line-height:normal}math[display=inline]{display:inline math;vertical-align:middle;margin:0 .12em}math[display=block]{display:block math;margin:.65em 0;max-width:100%;font-size:1.3em}.formula:has(math){font-family:inherit;white-space:normal;overflow-x:auto;overflow-y:hidden;padding:20px 24px}.notation-table math{font-size:1.15em}.worked-example math{font-size:1.12em}.choice math{pointer-events:none}.math-writing-note{font-size:13px;line-height:1.9;background:#f0f5ee;padding:12px 16px;border-radius:8px;margin:12px 0 20px}.math-writing-note math{font-size:1.12em}@media(max-width:850px){math[display=block]{font-size:1.12em}.formula:has(math){padding:15px}}
+
+/* chemistry-terms.css */
+.chem-foundation{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0;padding-bottom:22px}.chem-foundation dl{margin:8px 0 20px}.foundation-term{margin:0;padding:13px 0;border-bottom:1px solid #edf0e7}.foundation-term:last-child{border-bottom:0}.foundation-term dt{font-size:14px;line-height:1.8;font-weight:600}.foundation-term dd{margin:5px 0 0;font-size:14px;line-height:1.9;color:#53634f}.chem-term-link{color:#35664a;text-decoration:underline;text-decoration-color:#b7c9aa;text-underline-offset:4px}.chemistry-term-card{scroll-margin-top:20px}.chemistry-term-card h2{margin:8px 0 16px;font-size:23px;line-height:1.6}.chemistry-term-card p{font-size:14px;line-height:1.95}.chemistry-term-card .term-meaning{font-size:17px;color:#314838}.chemistry-term-card .formula{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.9}.chemistry-term-card .notation-table{table-layout:fixed;width:100%}.term-example{background:#f4f5ec;padding:15px 18px;border-radius:8px;font-size:14px;line-height:1.9}.term-index{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}.term-index a,.chapter-terms a{font-size:12px;color:#456b4a;background:#edf2e7;border:1px solid #dce6d2;border-radius:5px;padding:6px 9px;line-height:1.6}.chapter-terms{margin:12px 0 24px;padding:15px 18px;border:1px solid var(--line);border-radius:8px}.chapter-terms .term-index{margin:10px 0 0}.term-tools select{max-width:340px}.chem-foundation .btn{white-space:normal}.notation-table tbody th{width:28%}@media(max-width:700px){.chemistry-term-card h2{font-size:20px}.chemistry-term-card .term-meaning{font-size:16px}.term-tools{flex-direction:column}.term-tools select{max-width:100%;width:100%}.chemistry-term-card .formula{font-size:14px}.foundation-term dd{font-size:13px}.term-index a{font-size:12px}.chemistry-term-card .notation-table td,.chemistry-term-card .notation-table th{font-size:12px;overflow-wrap:anywhere}}
+
+/* chemistry-point-study.css */
+.point-title{font-size:30px;line-height:1.6}.point-text{font-size:15px;line-height:2}.point-navigation{align-items:stretch;justify-content:space-between;margin-top:22px}.point-navigation a{white-space:normal;text-align:left;line-height:1.7}.point-navigation small{display:block;font-size:12px;opacity:.85;font-weight:400}.point-reading-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.point-sidebar{height:max-content;position:sticky;top:20px}.point-sidebar select{width:100%;max-width:100%;margin:12px 0 8px;font-size:13px}.point-sidebar .btn{display:block;width:100%;white-space:normal;text-align:center;margin:13px 0 0}.point-core-link{display:inline-block;font-size:12px;color:#547551;margin:14px 0 0}.point-reading-note p{font-size:13px;color:#65765e;line-height:1.8}.point-sidebar p{font-size:13px;line-height:1.9}.point-reading-actions .btn{min-height:44px}@media(max-width:850px){.point-sidebar{position:static}.point-title{font-size:25px}.point-navigation{flex-direction:column}.point-navigation a{width:100%}.point-reading-actions{align-items:stretch;flex-direction:column}.point-text{font-size:14px}}
+
+.chem-clarity{margin:24px 0}.clarity-step{border-left:3px solid #b6c9a9;padding:2px 0 2px 17px;margin:18px 0}.clarity-step h3{font-size:16px;line-height:1.7;margin:0 0 6px;color:#34583e}.clarity-step p{font-size:14px;line-height:1.95;margin:0}.point-title~.lesson-layout .notation-table th{min-width:95px}.notation-table td{line-height:1.9}
+
+.chem-reader-words{border:1px solid #dce6d2;border-radius:8px;padding:16px 18px;margin:22px 0;background:#f8faf5}.chem-reader-words h3{font-size:14px;margin:0 0 10px}.chem-reader-words dl{margin:0}.chem-reader-words dl>div{margin:12px 0}.chem-reader-words dt{font-size:13px;font-weight:600;color:#34583e}.chem-reader-words dd{font-size:13px;line-height:1.9;margin:3px 0 0;color:#53634f}
+
+/* chemistry-exams.css */
+.review-priority{display:inline-block;font-size:11px;line-height:1.6;font-weight:600;padding:3px 8px;border-radius:5px;vertical-align:middle;white-space:nowrap}.priority-2{background:#fde9e7;color:#a52925;border:1px solid #eeb4ae}.priority-1{background:#fff3bf;color:#775400;border:1px solid #e8c65b}.review-evidence{background:#fcfbf5;border:1px solid #e9e2ca;border-radius:8px;padding:16px 20px;margin:20px 0}.review-evidence p{font-size:13px;line-height:1.9;margin:8px 0}.review-evidence .condition{font-size:12px}.exam-paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.exam-paper-card h2{margin:16px 0 12px}.exam-paper-card p{font-size:14px;line-height:1.9}.exam-paper-card .actions{gap:10px;flex-wrap:wrap}.paper-pagination{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:16px 0;margin:12px 0}.paper-pagination>span{font-size:13px;color:#60725b}.paper-pagination button:disabled{opacity:.4;cursor:default}.paper-image-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:9px;padding:10px;margin:15px 0 25px}.paper-image{display:block;width:100%;max-width:1100px;height:auto;margin:auto}.paper-image-wrap.zoomed .paper-image{width:1550px;min-width:1550px;max-width:none}.exam-question{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:25px}.exam-question:last-of-type{border-bottom:0}.exam-question h3{font-size:16px;font-weight:600;line-height:1.9;margin:15px 0}.exam-source-label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:#61725b}.exam-choices{display:grid;gap:9px}.exam-choices .choice{text-align:left;white-space:normal;line-height:1.8}.exam-feedback{outline:none}.exam-feedback .feedback{padding:15px;margin:15px 0;font-size:13px;line-height:1.9}.exam-feedback p{font-size:13px;line-height:1.9}.exam-source-links{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;line-height:1.8;margin:14px 0 0}.daily-exam>h2{margin-top:10px}.daily-exam>.btn{margin-top:16px}#examDrillList{background:white;padding:6px 25px;border:1px solid var(--line);border-radius:9px}#priorityList h2{line-height:1.9;font-size:19px}#priorityList .review-evidence{border:0;padding:0;background:transparent}.course-tabs{flex-wrap:wrap}#pointList .lesson-row strong .review-priority{margin-left:8px}.tools select{max-width:100%}@media(max-width:850px){.exam-paper-grid{grid-template-columns:1fr}.paper-pagination{gap:10px}.paper-pagination .btn{padding:9px 12px}#examDrillList{padding:4px 16px}.exam-question h3{font-size:15px}.review-evidence{padding:14px}}
+
+/* study-visuals.css */
+/* 图解区块：图、表与“怎么读”。与正文同色系，不抢练习的注意力。 */
+.study-visual{margin:26px 0;padding:22px 24px 24px;background:#fbfcf8;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px}
+.study-visual .visual-kicker{margin:0 0 6px;font-size:11px;letter-spacing:2px;color:var(--green);font-weight:600}
+.study-visual .visual-title{font-size:19px;line-height:1.6;margin:0 0 14px;padding:0;border:0;color:var(--ink)}
+.visual-figure{margin:0 0 14px}
+.study-figure{display:block;width:100%;height:auto;max-height:380px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.study-visual figcaption{display:block;margin-top:10px;font-size:13px;line-height:1.85;color:#4d5b54}
+.visual-read{background:#f1f5ec;border-radius:10px;padding:12px 16px 14px;margin-top:16px}
+.visual-read-title{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--green);letter-spacing:1px}
+.visual-read ol{margin:0;padding-left:20px;font-size:13px;line-height:1.85}
+.visual-read li{margin:2px 0}
+.visual-table-wrap{margin:0}
+.visual-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.visual-table caption{caption-side:top;text-align:left;font-size:12px;color:var(--muted);padding:0 0 8px}
+.visual-table th,.visual-table td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.7}
+.visual-table thead th{background:#eef3e9;color:var(--green);font-size:12px;white-space:nowrap}
+.visual-table tbody th{font-weight:600;color:var(--ink);white-space:nowrap}
+.visual-table td.ok{color:#17613a;font-weight:600}
+.visual-table td.no{color:#a03627;font-weight:600}
+.visual-table td.warn{color:#8a6a1f;font-weight:600}
+@media(max-width:720px){.study-visual{padding:16px 16px 18px}.study-figure{max-height:none}.visual-table th,.visual-table td{padding:8px 9px}}
+
+/* 网页版：没有桌面桥接时的占位按钮 */
+.web-only-note{opacity:.62;cursor:default;border-style:dashed;background:transparent;color:var(--muted)}
+
+/* math-daily.css */
+/* 每日一题：题型卡片、进度条与加练区 */
+.daily-progress{margin:18px 0 22px}
+.daily-progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.daily-progress-top span{color:var(--muted);font-size:13px}
+.daily-type{scroll-margin-top:18px}
+.daily-type-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.daily-type-head h2{font-size:20px;margin:0}
+.daily-index{font-family:'Noto Serif SC',serif;font-size:22px;color:var(--green);opacity:.55}
+.daily-done{margin-left:auto;font-size:12px;color:#17613a;background:#eaf3e6;border-radius:20px;padding:3px 12px}
+.daily-question{padding:14px 0 4px;border-top:1px solid var(--line)}
+.daily-type .daily-question:first-of-type{border-top:0;padding-top:0}
+.daily-q-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.daily-question h3{font-size:17px;line-height:1.8;margin:0 0 12px}
+.daily-options{display:grid;gap:8px}
+.daily-options .choice{text-align:left;width:100%}
+.daily-type .actions{margin-top:14px}
+
+/* 考察范围、难度与真题溯源 */
+.daily-scope{margin:0 0 22px}
+.daily-scope-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.daily-scope-head h2{margin:0;font-size:18px}
+.daily-scope-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 18px;margin-bottom:14px}
+.daily-scope-item{display:flex;align-items:center;gap:8px;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.daily-scope-item input{width:16px;height:16px;margin:0}
+.daily-scope-item em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted)}
+.daily-scope-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daily-trace{margin:0 0 12px;font-size:12px;color:#5d6b63;background:#f4f7ef;border-left:3px solid var(--accent);padding:6px 10px;border-radius:0 6px 6px 0;line-height:1.8}
+.daily-trace a{text-decoration:underline}
+.trace-label{color:var(--green);font-weight:600}
+.practice-trace{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;background:#fbfcf8}
+.practice-trace strong{font-size:13px;color:var(--green)}
+.practice-trace ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.9}
+.practice-trace a{text-decoration:underline}
+
+/* 自适应难度与升降档提示 */
+.adaptive-pill{font-size:11px;font-weight:500;padding:2px 8px;border-radius:12px;margin-left:4px}
+.adaptive-pill.level-1{background:#e8f4ec;color:#236940;border:1px solid #c2e2cc}
+.adaptive-pill.level-2{background:#edf2e7;color:#336449;border:1px solid #d5decb}
+.adaptive-pill.level-3{background:#fdf1df;color:#925d19;border:1px solid #f2dbb3}
+
+.adaptive-shift-badge{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:6px;margin:10px 0 6px;line-height:1.6}
+.adaptive-shift-badge.up{background:#e8f6ed;color:#1e6a3c;border:1px solid #bfe7cc}
+.adaptive-shift-badge.down{background:#fdf4e8;color:#9b5c16;border:1px solid #f4dec0}
+.adaptive-shift-badge .shift-icon{font-size:14px}
+
+/* 期末高频考点速查手册 */
+.daily-cheatsheet{margin:0 0 22px;border:1px solid #dbe3d6;background:#fcfdfa}
+.daily-cheatsheet summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--green);padding:4px 0}
+.cheatsheet-content{margin-top:14px}
+.cheatsheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.cheat-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px}
+.cheat-card h4{margin:0 0 8px;font-size:14px;color:var(--green);border-bottom:1px dashed var(--line);padding-bottom:5px}
+.cheat-card ul{margin:0;padding-left:16px;line-height:1.8;color:#45534c}
+.cheat-card em{color:#a2432a;font-style:normal;font-weight:600}
+
+
+/* 历年真题中心 */
+.paper-grid{display:grid;gap:14px;margin-top:16px}
+.paper-card{padding:18px 20px}
+.paper-card-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.paper-card .actions{margin:0}
+
+/* mobile.css */
+/* 手机/平板适配：顶部栏 + 抽屉导航，单列内容，标签横向滚动。加载顺序在其它样式之后。 */
+.nav-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:44px;height:44px;margin-left:8px;border:1px solid #cdd8cb;border-radius:10px;background:#eef3e9;cursor:pointer;padding:0}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--green);border-radius:2px;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+@media (max-width:980px){
+  body{-webkit-text-size-adjust:100%}
+  aside{position:sticky;top:0;left:0;right:0;width:100%;height:auto;inset:auto;padding:8px 14px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);background:#fcfcf8;z-index:60}
+  aside .brand{padding:0;margin:0 auto 0 0;font-size:20px;gap:8px}
+  aside .brand>span:first-child{width:34px;height:34px}
+  aside .brand-mark svg{width:26px;height:26px}
+  .nav-toggle{display:inline-flex;flex:0 0 auto}
+  /* 默认收起全部导航项，展开时逐行显示 */
+  aside>.nav,aside>.nav-label,aside>.sidebar-note{display:none}
+  aside.nav-open{padding-bottom:14px;max-height:78vh;overflow-y:auto;box-shadow:0 12px 24px rgba(35,61,55,.12)}
+  aside.nav-open>.nav{display:flex;flex:1 0 100%;padding:10px 12px;margin:2px 0;font-size:13px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+  aside.nav-open>.nav-label{display:block;flex:1 0 100%;margin:12px 4px 4px}
+  aside.nav-open>.sidebar-note{display:block;flex:1 0 100%;padding:12px 4px 0}
+  /* 旧规则在 700px 下隐藏了化学/计算机入口，这里恢复 */
+  aside.nav-open .nav[data-nav="chemistry"],
+  aside.nav-open .nav[data-nav="computer"],
+  aside.nav-open .nav[data-nav="math-daily"],
+  aside.nav-open .nav[data-nav="review"]{display:flex}
+
+  main{margin-left:0;padding:16px 14px 48px;max-width:none}
+  .topline{padding-bottom:14px;font-size:11px}
+  h1{font-size:26px}
+  h2{font-size:19px}
+  .panel{padding:16px 14px}
+  .hero{grid-template-columns:1fr;gap:12px;padding:4px 0 14px}
+  .hero-art{height:150px}
+  .cards{grid-template-columns:1fr;gap:12px}
+  .lesson-layout{grid-template-columns:1fr;gap:16px}
+  .right-panel{display:none}
+  .tools{flex-direction:column;align-items:stretch;gap:8px}
+  .tools input,.tools select{width:100%}
+  .actions{flex-wrap:wrap}
+  .actions .btn{flex:1 1 auto}
+  .course-tabs{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .course-tabs>*{flex:0 0 auto}
+  .course-description{font-size:14px}
+  .note,.notice{font-size:13px}
+  .paper-grid{grid-template-columns:1fr}
+  .section-head{flex-wrap:wrap;gap:4px;align-items:baseline}
+  .section-head span{font-size:12px}
+  .daily-scope-list{grid-template-columns:1fr}
+  .daily-scope-actions{gap:8px}
+  .daily-scope-actions .btn{flex:1 1 auto}
+  .daily-type-head h2{font-size:18px}
+  .daily-options .choice{padding:12px 14px}
+  .exam-question h3{font-size:16px}
+  .table-wrap{overflow-x:auto}
+  .paper-image{max-width:100%;height:auto}
+  .study-figure{max-height:none}
+  .math-typesetting,.formula{overflow-x:auto}
+  .brand .edition{display:none}
+}
+
+@media (max-width:420px){
+  main{padding:12px 10px 40px}
+  h1{font-size:23px}
+  .panel{padding:14px 12px}
+  .daily-index{font-size:18px}
+  .daily-type-head h2{font-size:17px}
+  .lesson-number{font-size:12px}
+}
