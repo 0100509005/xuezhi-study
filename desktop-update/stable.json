@@ -1,8 +1,8 @@
 {
-  "version": "2.4.6",
-  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.6/xuezhi-2.4.6-windows-x64.zip",
-  "filename": "xuezhi-2.4.6-windows-x64.zip",
-  "size": 339274793,
-  "sha256": "c534182f9f074db769b525c332b64d5a84c8dee6b95f574d7c8a419118a63d72",
-  "notes": "更正高数 2025 年期末第 14 题定积分答案，补齐同卷积分题的原卷截图。"
+  "version": "2.4.8",
+  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.8/xuezhi-2.4.8-windows-x64.zip",
+  "filename": "xuezhi-2.4.8-windows-x64.zip",
+  "size": 339276155,
+  "sha256": "c5873b24fc8493f6f41bbdcea92b0f1fd0b3808ddf6e95c15f2dcf311e8800a2",
+  "notes": "高数和线代每日一题改用期末原题轮换，变式扩充至 42 个模板。"
 }
