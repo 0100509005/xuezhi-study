@@ -1,8 +1,8 @@
 {
-  "version": "2.4.5",
-  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.5/xuezhi-2.4.5-windows-x64.zip",
-  "filename": "xuezhi-2.4.5-windows-x64.zip",
-  "size": 339271594,
-  "sha256": "ba209afe834a4885bc215d7267c3f9b56d94cb20e17d699618aea495c1078d70",
-  "notes": "重校高数和线代每日题难度，新增 39 个题目模板，章节选题按固有难度自适应。"
+  "version": "2.4.6",
+  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.6/xuezhi-2.4.6-windows-x64.zip",
+  "filename": "xuezhi-2.4.6-windows-x64.zip",
+  "size": 339274793,
+  "sha256": "c534182f9f074db769b525c332b64d5a84c8dee6b95f574d7c8a419118a63d72",
+  "notes": "更正高数 2025 年期末第 14 题定积分答案，补齐同卷积分题的原卷截图。"
 }
