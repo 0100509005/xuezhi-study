@@ -7423,197 +7423,223 @@ function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
 
 ;
 /* study-animations.js */
-/* 动画讲解：每个动画自带播放/暂停/重播，尊重“减少动态效果”偏好。 */
+/* 可调参数的动态图：每个动画由滑块/下拉驱动，拖动即时重绘。 */
 const STUDY_ANIMATIONS = new Map();
 function studyAnimation(id, spec) { STUDY_ANIMATIONS.set(id, spec); }
 
-const ANIM_COLORS = { ink: '#1d2823', green: '#2f5f4d', soft: '#9bb28e', gold: '#b08a52', warm: '#bd7a3c', pale: '#dfe6d6' };
+const ANIM_COLORS = { ink: '#1d2823', green: '#2f5f4d', soft: '#9bb28e', gold: '#b08a52', warm: '#bd7a3c', pale: '#dfe6d6', muted: '#6f7b74' };
 
-(function () {
-  function svgFrame(w, h, inner) {
-    return `<svg class="anim-svg" viewBox="0 0 ${w} ${h}" role="img" aria-hidden="true">${inner}</svg>`;
+const animEsc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const animText = (x, y, text, o = {}) => `<text x="${x}" y="${y}" fill="${o.fill || ANIM_COLORS.ink}" font-size="${o.size || 12}" text-anchor="${o.anchor || 'middle'}" font-family="${o.math ? "'Cambria Math','Times New Roman',serif" : "'Microsoft YaHei',sans-serif"}"${o.weight ? ` font-weight="${o.weight}"` : ''}>${animEsc(text)}</text>`;
+const animLine = (x1, y1, x2, y2, o = {}) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.stroke || '#c9d3c6'}" stroke-width="${o.w || 1.2}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/>`;
+const animPoly = (points, o = {}) => `<polyline points="${points}" fill="${o.fill || 'none'}" stroke="${o.stroke || ANIM_COLORS.green}" stroke-width="${o.w || 2.2}" stroke-linejoin="round" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.opacity != null ? ` opacity="${o.opacity}"` : ''}/>`;
+const animDot = (x, y, o = {}) => `<circle cx="${x}" cy="${y}" r="${o.r || 4}" fill="${o.fill || ANIM_COLORS.green}"${o.stroke ? ` stroke="${o.stroke}" stroke-width="1.5"` : ''}/>`;
+
+function animPlot(fn, from, to, steps, map) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const x = from + (to - from) * i / steps, [px, py] = map(x, fn(x));
+    pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
   }
-  function axis(x0, y0, x1, y1) {
-    return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#c9d3c6" stroke-width="1.2"/>`;
-  }
+  return pts.join(' ');
+}
+function animMap(box, xd, yd) {
+  return (x, y) => [box.x0 + (x - xd[0]) / (xd[1] - xd[0]) * (box.x1 - box.x0), box.y1 - (y - yd[0]) / (yd[1] - yd[0]) * (box.y1 - box.y0)];
+}
+function animFrame(w, h, body, uid) {
+  return `<svg class="anim-svg" viewBox="0 0 ${w} ${h}" role="img"><defs><marker id="${uid}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${ANIM_COLORS.green}"/></marker><marker id="${uid}-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${ANIM_COLORS.gold}"/></marker></defs>${body}</svg>`;
+}
 
-  /* 1. 割线随 h 变小转为切线 */
-  (function derivative() {
-    const W = 640, H = 330, box = { x0: 76, x1: 560, y0: 40, y1: 280 }, xd = [-0.3, 3.1], yd = [-1, 9.6];
-    const X = x => box.x0 + (x - xd[0]) / (xd[1] - xd[0]) * (box.x1 - box.x0);
-    const Y = y => box.y1 - (y - yd[0]) / (yd[1] - yd[0]) * (box.y1 - box.y0);
-    const f = x => x * x, a = 1, tangent = mapLine(2);
-    function mapLine(slope) { return { from: X(a - 0.5), to: X(a + 1.9), y: x => Y(f(a) + slope * (x - a)) }; }
-    const curve = (() => { const pts = []; for (let i = 0; i <= 80; i++) { const x = i / 80 * 3; pts.push(`${X(x).toFixed(1)},${Y(f(x)).toFixed(1)}`); } return pts.join(' '); })();
-    const svg = svgFrame(W, H, [
-      axis(X(xd[0]), Y(0), X(xd[1]), Y(0)), axis(X(0), Y(yd[0]), X(0), Y(yd[1])),
-      `<polyline points="${curve}" fill="none" stroke="${ANIM_COLORS.green}" stroke-width="2.4"/>`,
-      `<line id="ad-tan" x1="${tangent.from}" y1="${tangent.y(a - 0.5)}" x2="${tangent.to}" y2="${tangent.y(a + 1.9)}" stroke="${ANIM_COLORS.gold}" stroke-width="2.2"/>`,
-      `<line id="ad-sec" x1="${X(a - 0.3)}" y1="${Y(f(a))}" x2="${X(a + 1.4)}" y2="${Y(f(a + 1.4))}" stroke="${ANIM_COLORS.warm}" stroke-width="2.2" stroke-dasharray="7 5"/>`,
-      `<circle cx="${X(a)}" cy="${Y(f(a))}" r="4" fill="${ANIM_COLORS.green}"/>`,
-      `<circle id="ad-q" cx="${X(a + 1.4)}" cy="${Y(f(a + 1.4))}" r="3.6" fill="#fff" stroke="${ANIM_COLORS.warm}" stroke-width="1.6"/>`,
-      `<text x="${X(0.15)}" y="${Y(8.8)}" fill="#6f7b74" font-size="13" font-family="Microsoft YaHei">h 从 1.4 逐渐缩到 0，割线转到切线</text>`,
-      `<text id="ad-label" x="${X(2.35)}" y="${Y(8.0)}" fill="${ANIM_COLORS.warm}" font-size="12" font-family="Microsoft YaHei">h = 1.40　割线斜率 3.40</text>`
-    ].join(''));
-    studyAnimation('derivative', {
-      title: '割线怎样转成切线',
-      caption: '让 h 从 1.4 慢慢变小，观察割线（虚线）绕 a 点转动，最后与切线（金色）重合。',
-      note: '动画 · 可播放',
-      create(stage) {
-        stage.innerHTML = svg;
-        const sec = stage.querySelector('#ad-sec'), q = stage.querySelector('#ad-q'), label = stage.querySelector('#ad-label');
-        function set(t) {
-          const h = 0.06 + (1.4 - 0.06) * (1 - t);
-          const qx = X(a + h), qy = Y(f(a + h)), slope = (f(a + h) - f(a)) / h;
-          const from = a - 0.3, to = a + h + 0.3;
-          sec.setAttribute('x1', X(from)); sec.setAttribute('y1', Y(f(a) + slope * (from - a)));
-          sec.setAttribute('x2', X(to)); sec.setAttribute('y2', Y(f(a) + slope * (to - a)));
-          q.setAttribute('cx', qx); q.setAttribute('cy', qy);
-          label.textContent = `h = ${h.toFixed(2)}　割线斜率 ${slope.toFixed(2)}`;
-        }
-        return { set };
-      }
-    });
-  })();
-
-  /* 2. 泰勒多项式逐阶贴合 */
-  (function taylor() {
-    const W = 640, H = 330, box = { x0: 90, x1: 570, y0: 44, y1: 276 }, xd = [-3.2, 3.2], yd = [-2.6, 2.6];
-    const X = x => box.x0 + (x - xd[0]) / (xd[1] - xd[0]) * (box.x1 - box.x0);
-    const Y = y => box.y1 - (y - yd[0]) / (yd[1] - yd[0]) * (box.y1 - box.y0);
-    const path = fn => { const pts = []; for (let i = 0; i <= 160; i++) { const x = -3.15 + i / 160 * 6.3; pts.push(`${X(x).toFixed(1)},${Y(fn(x)).toFixed(1)}`); } return pts.join(' '); };
-    const t1 = x => x, t3 = x => x - x ** 3 / 6, t5 = x => x - x ** 3 / 6 + x ** 5 / 120;
-    const svg = svgFrame(W, H, [
-      axis(X(-3.2), Y(0), X(3.2), Y(0)), axis(X(0), Y(-2.5), X(0), Y(2.5)),
-      `<polyline points="${path(Math.sin)}" fill="none" stroke="${ANIM_COLORS.green}" stroke-width="2.6"/>`,
-      `<polyline id="at-1" points="${path(t1)}" fill="none" stroke="#9aa49d" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>`,
-      `<polyline id="at-3" points="${path(t3)}" fill="none" stroke="${ANIM_COLORS.warm}" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>`,
-      `<polyline id="at-5" points="${path(t5)}" fill="none" stroke="${ANIM_COLORS.gold}" stroke-width="2.4" opacity="0"/>`,
-      `<text x="${X(-3.1)}" y="${Y(2.35)}" fill="#6f7b74" font-size="13" font-family="Microsoft YaHei">多项式阶数越高，贴合范围越大</text>`,
-      `<text id="at-label" x="${X(0.2)}" y="${Y(-2.3)}" fill="${ANIM_COLORS.gold}" font-size="12" font-family="Microsoft YaHei">T₁ = x</text>`
-    ].join(''));
-    studyAnimation('taylor', {
-      title: '多项式一步步贴合正弦曲线',
-      caption: '从 T₁ = x 开始，加上 x³、x⁵ 项，绿色曲线与多项式在原点附近越来越重合。',
-      note: '动画 · 可播放',
-      create(stage) {
-        stage.innerHTML = svg;
-        const layers = [['#at-1', 'T₁ = x'], ['#at-3', 'T₃ = x − x³/6'], ['#at-5', 'T₅ 再加 x⁵/120']];
-        const label = stage.querySelector('#at-label');
-        function set(t) {
-          const stageIndex = t < 0.34 ? 0 : t < 0.67 ? 1 : 2;
-          layers.forEach(([sel, text], i) => {
-            const el = stage.querySelector(sel);
-            const on = i <= stageIndex;
-            el.setAttribute('opacity', on ? (i === stageIndex ? 1 : 0.35) : 0);
-            if (i === stageIndex) label.textContent = text;
-          });
-        }
-        return { set };
-      }
-    });
-  })();
-
-  /* 3. 矩阵把网格连续拉斜 */
-  (function matrix() {
-    const W = 640, H = 330, ox = 190, oy = 250, scale = 62, A = [[1.55, 0.75], [0.25, 1.3]];
-    const P = (x, y) => [ox + x * scale, oy - y * scale];
-    const apply = (t, x, y) => [x + (A[0][0] * x + A[0][1] * y - x) * t, y + (A[1][0] * x + A[1][1] * y - y) * t];
-    let lines = '';
-    for (let i = -1; i <= 2; i++) {
-      lines += `<line data-i="${i}" x1="${P(i, -1)[0]}" y1="${P(i, -1)[1]}" x2="${P(i, 2)[0]}" y2="${P(i, 2)[1]}" stroke="#dfe6d6" stroke-width="1.1"/>`;
-      lines += `<line data-j="${i}" x1="${P(-1, i)[0]}" y1="${P(-1, i)[1]}" x2="${P(2, i)[0]}" y2="${P(2, i)[1]}" stroke="#e3e9da" stroke-width="1.1"/>`;
+/* 1. 导数：切点 a、增量 h、函数可选 */
+(function derivativeAnim() {
+  const uid = 'ad', W = 640, H = 340, box = { x0: 74, x1: 574, y0: 40, y1: 286 }, xd = [-0.4, 3.2], yd = [-2.6, 9.6];
+  const map = animMap(box, xd, yd), X = x => map(x, 0)[0], Y = y => map(0, y)[1];
+  const FUNCS = {
+    square: { label: 'f(x) = x²', f: x => x * x, d: x => 2 * x, domain: [0, 3] },
+    cubic: { label: 'f(x) = x³/3 − x', f: x => x ** 3 / 3 - x, d: x => x * x - 1, domain: [0, 3] },
+    sine: { label: 'f(x) = sin x', f: x => Math.sin(x), d: x => Math.cos(x), domain: [0, 3.1] }
+  };
+  studyAnimation('derivative', {
+    title: '导数：拖动 a 与 h，看割线怎样变成切线',
+    caption: 'a 决定切点位置，h 决定第二个点离多远。h 越小，割线越贴近金色切线；两种斜率读数会同步更新。',
+    params: [
+      { key: 'a', label: '切点 a', min: 0.2, max: 2.6, step: 0.05, value: 1 },
+      { key: 'h', label: '增量 h', min: 0.02, max: 1.6, step: 0.01, value: 1.2 },
+      { key: 'fn', label: '函数', type: 'select', value: 'square', options: [{ value: 'square', label: 'x²' }, { value: 'cubic', label: 'x³/3 − x' }, { value: 'sine', label: 'sin x' }] }
+    ],
+    render(stage, p) {
+      const F = FUNCS[p.fn] || FUNCS.square, f = F.f, a = p.a, h = p.h;
+      const slope = (f(a + h) - f(a)) / h, tan = F.d(a);
+      const secFrom = a - 0.35, secTo = a + h + 0.35, tanFrom = a - 0.7, tanTo = a + 1.3;
+      const body = [
+        animLine(X(xd[0]), Y(0), X(xd[1]), Y(0)), animLine(X(0), Y(yd[0]), X(0), Y(yd[1])),
+        animPoly(animPlot(f, F.domain[0], F.domain[1], 120, map), { stroke: ANIM_COLORS.green, w: 2.4 }),
+        animLine(X(secFrom), Y(f(a) + slope * (secFrom - a)), X(secTo), Y(f(a) + slope * (secTo - a)), { stroke: ANIM_COLORS.warm, w: 2, dash: '7 5' }),
+        animLine(X(tanFrom), Y(f(a) + tan * (tanFrom - a)), X(tanTo), Y(f(a) + tan * (tanTo - a)), { stroke: ANIM_COLORS.gold, w: 2.2 }),
+        animLine(X(a), Y(f(a)), X(a + h), Y(f(a)), { stroke: ANIM_COLORS.warm, w: 1.2, dash: '4 4' }),
+        animLine(X(a + h), Y(f(a)), X(a + h), Y(f(a + h)), { stroke: ANIM_COLORS.warm, w: 1.2, dash: '4 4' }),
+        animDot(X(a), Y(f(a))), animDot(X(a + h), Y(f(a + h)), { fill: '#fff', stroke: ANIM_COLORS.warm }),
+        animText(X(a + h / 2), Y(f(a)) + 18, 'Δx = h', { fill: ANIM_COLORS.warm, size: 11 }),
+        animText(X(a) - 12, Y(0) + 18, 'a', { size: 12 }),
+        animText(X(a + h), Y(0) + 18, 'a+h', { size: 11 }),
+        animText(X(0.15), Y(9.1), F.label, { math: true, size: 13, fill: ANIM_COLORS.green, anchor: 'start' }),
+        animText(X(0.15), Y(8.4), `割线斜率 ${slope.toFixed(2)}　切线斜率 f′(a) = ${tan.toFixed(2)}　差值 ${Math.abs(slope - tan).toFixed(2)}`, { size: 11.5, fill: ANIM_COLORS.muted, anchor: 'start' })
+      ].join('');
+      stage.innerHTML = animFrame(W, H, body, uid);
     }
-    const svg = svgFrame(W, H, [
-      lines,
-      `<line id="am-e1" x1="${P(0, 0)[0]}" y1="${P(0, 0)[1]}" x2="${P(1, 0)[0]}" y2="${P(1, 0)[1]}" stroke="${ANIM_COLORS.gold}" stroke-width="2.6"/>`,
-      `<line id="am-e2" x1="${P(0, 0)[0]}" y1="${P(0, 0)[1]}" x2="${P(0, 1)[0]}" y2="${P(0, 1)[1]}" stroke="${ANIM_COLORS.green}" stroke-width="2.6"/>`,
-      `<text x="${P(-1.4, 2.2)[0]}" y="${P(-1.4, 2.2)[1]}" fill="#6f7b74" font-size="13" font-family="Microsoft YaHei">t 从 0 到 1，网格由正交被拉斜</text>`
-    ].join(''));
-    studyAnimation('matrix', {
-      title: '矩阵连续作用在网格上',
-      caption: '拖动时间轴：t = 0 是原网格，t = 1 是乘 A 之后的网格，两条基向量也随之转动。',
-      note: '动画 · 可播放',
-      create(stage) {
-        stage.innerHTML = svg;
-        const e1 = stage.querySelector('#am-e1'), e2 = stage.querySelector('#am-e2');
-        const hLines = [...stage.querySelectorAll('[data-i]')], vLines = [...stage.querySelectorAll('[data-j]')];
-        function set(t) {
-          hLines.forEach(el => {
-            const i = +el.dataset.i;
-            const p1 = P(...apply(t, i, -1)), p2 = P(...apply(t, i, 2));
-            el.setAttribute('x1', p1[0]); el.setAttribute('y1', p1[1]); el.setAttribute('x2', p2[0]); el.setAttribute('y2', p2[1]);
-          });
-          vLines.forEach(el => {
-            const j = +el.dataset.j;
-            const p1 = P(...apply(t, -1, j)), p2 = P(...apply(t, 2, j));
-            el.setAttribute('x1', p1[0]); el.setAttribute('y1', p1[1]); el.setAttribute('x2', p2[0]); el.setAttribute('y2', p2[1]);
-          });
-          const e1p = P(...apply(t, 1, 0)), e2p = P(...apply(t, 0, 1));
-          e1.setAttribute('x2', e1p[0]); e1.setAttribute('y2', e1p[1]);
-          e2.setAttribute('x2', e2p[0]); e2.setAttribute('y2', e2p[1]);
-        }
-        return { set };
-      }
-    });
-  })();
-
-  /* 4. 栈：压栈与弹栈 */
-  (function stack() {
-    const W = 640, H = 330, x = 250, y = 90, w = 130, h = 40;
-    let boxes = '';
-    for (let i = 0; i < 5; i++) boxes += `<rect x="${x}" y="${y + i * h}" width="${w}" height="${h}" fill="#fffefb" stroke="#d8dfd2"/>`;
-    const svg = svgFrame(W, H, [
-      boxes,
-      `<text id="as-top" x="${x + w + 14}" y="${y + 24}" fill="${ANIM_COLORS.gold}" font-size="12" font-family="Microsoft YaHei">← top</text>`,
-      `<text id="as-state" x="${x + w / 2}" y="${y + 5 * h + 40}" fill="#6f7b74" font-size="13" text-anchor="middle" font-family="Microsoft YaHei">空栈</text>`
-    ].join(''));
-    studyAnimation('cs-stack', {
-      title: '栈的压入与弹出',
-      caption: '按顺序压入 3、8、5，再逐个弹出：最后进去的 5 最先出来。',
-      note: '动画 · 可播放',
-      create(stage) {
-        stage.innerHTML = svg;
-        const state = stage.querySelector('#as-state'), top = stage.querySelector('#as-top');
-        function set(t) {
-          const total = Math.round(t * 8);
-          const stack = [];
-          const seq = [['push', 3], ['push', 8], ['push', 5], ['pop', 5], ['pop', 8], ['pop', 3], ['idle', 0], ['idle', 0]];
-          for (let i = 0; i < Math.min(total, seq.length); i++) {
-            const [op, v] = seq[i];
-            if (op === 'push') stack.push(v);
-            if (op === 'pop') stack.pop();
-          }
-          const svgEl = stage.querySelector('svg');
-          svgEl.querySelectorAll('[data-val]').forEach(n => n.remove());
-          stack.forEach((v, i) => {
-            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-            text.setAttribute('data-val', '1');
-            text.setAttribute('x', x + w / 2); text.setAttribute('y', y + i * h + 26);
-            text.setAttribute('text-anchor', 'middle'); text.setAttribute('font-size', '16');
-            text.setAttribute('fill', ANIM_COLORS.ink); text.textContent = v;
-            svgEl.appendChild(text);
-          });
-          const idx = Math.min(total, seq.length) - 1;
-          const current = idx >= 0 ? seq[idx][0] : 'idle';
-          state.textContent = stack.length ? `栈内 ${stack.join(' / ')}　·　${current === 'push' ? '刚压入 ' + seq[idx][1] : current === 'pop' ? '刚弹出 ' + seq[idx][1] : '完成'}` : '空栈';
-          top.setAttribute('y', stack.length ? y + 24 : y + 24);
-          top.textContent = stack.length ? '← top' : '← top（空）';
-        }
-        return { set };
-      }
-    });
-  })();
+  });
 })();
+
+/* 2. 泰勒：展开点 a 与阶数 n */
+(function taylorAnim() {
+  const uid = 'at', W = 640, H = 340, box = { x0: 84, x1: 580, y0: 42, y1: 286 }, xd = [-3.4, 3.4], yd = [-3.4, 3.4];
+  const map = animMap(box, xd, yd), X = x => map(x, 0)[0], Y = y => map(0, y)[1];
+  const deriv = (x, k) => Math.sin(x + k * Math.PI / 2);
+  function poly(a, n) {
+    return x => {
+      let sum = 0, fact = 1, power = 1;
+      for (let k = 0; k <= n; k++) {
+        if (k > 0) { fact *= k; power *= (x - a); }
+        sum += deriv(a, k) / fact * power;
+      }
+      return sum;
+    };
+  }
+  studyAnimation('taylor', {
+    title: '泰勒展开：拖动阶数 n 与展开点 a',
+    caption: 'n 越大，多项式在 a 附近越贴合 sin x；把 a 拖离原点，贴合中心跟着移动。',
+    params: [
+      { key: 'n', label: '阶数 n', min: 0, max: 11, step: 1, value: 3 },
+      { key: 'a', label: '展开点 a', min: -2.4, max: 2.4, step: 0.1, value: 0 }
+    ],
+    render(stage, p) {
+      const f = poly(p.a, p.n);
+      const body = [
+        animLine(X(xd[0]), Y(0), X(xd[1]), Y(0)), animLine(X(0), Y(yd[0]), X(0), Y(yd[1])),
+        animPoly(animPlot(Math.sin, -3.3, 3.3, 220, map), { stroke: ANIM_COLORS.green, w: 2.6 }),
+        animPoly(animPlot(f, -3.3, 3.3, 220, map), { stroke: ANIM_COLORS.gold, w: 2.2, dash: '6 4' }),
+        animDot(X(p.a), Y(Math.sin(p.a)), { fill: ANIM_COLORS.gold }),
+        animText(X(-3.2), Y(3.1), `T${p.n} 在 a = ${p.a.toFixed(1)} 处展开`, { size: 12, fill: ANIM_COLORS.gold, anchor: 'start' }),
+        animText(X(-3.2), Y(2.55), `sin(${p.a.toFixed(1)}) = ${Math.sin(p.a).toFixed(3)}`, { size: 11, fill: ANIM_COLORS.muted, anchor: 'start' })
+      ].join('');
+      stage.innerHTML = animFrame(W, H, body, uid);
+    }
+  });
+})();
+
+/* 3. 矩阵：a、b、c、d 四个元素可调 */
+(function matrixAnim() {
+  const uid = 'am', W = 640, H = 350, ox = 262, oy = 280, scale = 50;
+  const P = (x, y) => [ox + x * scale, oy - y * scale];
+  studyAnimation('matrix', {
+    title: '矩阵变换：四个元素都能拖动',
+    caption: '拖动 a、b、c、d，单位正方形变成平行四边形，两条基向量跟着转；行列式就是面积倍数。',
+    params: [
+      { key: 'a', label: 'a', min: -1.2, max: 2, step: 0.05, value: 1.5 },
+      { key: 'b', label: 'b', min: -1.2, max: 2, step: 0.05, value: 0.8 },
+      { key: 'c', label: 'c', min: -1.2, max: 2, step: 0.05, value: 0.3 },
+      { key: 'd', label: 'd', min: -1.2, max: 2, step: 0.05, value: 1.3 }
+    ],
+    render(stage, p) {
+      const A = [[p.a, p.b], [p.c, p.d]], apply = (x, y) => [A[0][0] * x + A[0][1] * y, A[1][0] * x + A[1][1] * y];
+      let grid = '';
+      for (let i = -1; i <= 2; i++) {
+        const v1 = P(...apply(i, -1)), v2 = P(...apply(i, 2));
+        grid += animLine(v1[0], v1[1], v2[0], v2[1], { stroke: '#e3e9da', w: 1 });
+        const h1 = P(...apply(-1, i)), h2 = P(...apply(2, i));
+        grid += animLine(h1[0], h1[1], h2[0], h2[1], { stroke: '#e6ebdf', w: 1 });
+      }
+      const O = P(0, 0), U = P(...apply(1, 0)), V = P(...apply(0, 1)), S = P(...apply(1, 1));
+      const det = p.a * p.d - p.b * p.c;
+      const body = [
+        grid,
+        `<path d="M${O[0]},${O[1]} L${U[0]},${U[1]} L${S[0]},${S[1]} L${V[0]},${V[1]} Z" fill="${ANIM_COLORS.pale}" fill-opacity=".55" stroke="${ANIM_COLORS.green}" stroke-width="1.8"/>`,
+        animLine(O[0], O[1], U[0], U[1], { stroke: ANIM_COLORS.gold, w: 2.6 }),
+        animLine(O[0], O[1], V[0], V[1], { stroke: ANIM_COLORS.green, w: 2.6 }),
+        animDot(O[0], O[1], { r: 3.5 }),
+        animText(28, 52, `A = [[${p.a.toFixed(2)}, ${p.b.toFixed(2)}], [${p.c.toFixed(2)}, ${p.d.toFixed(2)}]]`, { size: 13, math: true, anchor: 'start' }),
+        animText(28, 78, `det A = ${det.toFixed(2)}　面积倍数 ${Math.abs(det).toFixed(2)}`, { size: 12, fill: ANIM_COLORS.gold, anchor: 'start' })
+      ].join('');
+      stage.innerHTML = animFrame(W, H, body, uid);
+    }
+  });
+})();
+
+/* 4. 定积分：分段数 n 与取点方式 */
+(function integralAnim() {
+  const uid = 'ai', W = 640, H = 350, box = { x0: 74, x1: 580, y0: 42, y1: 286 }, xd = [-0.2, 4.4], yd = [0, 5.4];
+  const map = animMap(box, xd, yd), X = x => map(x, 0)[0], Y = y => map(0, y)[1];
+  const f = x => 2.6 + 1.5 * Math.sin(1.25 * x);
+  studyAnimation('integral', {
+    title: '定积分：调分段数与取点方式',
+    caption: 'n 越大，矩形越多，总和越接近真实面积；切换左端点、中点、右端点，能看到近似值偏高还是偏低。',
+    params: [
+      { key: 'n', label: '分段数 n', min: 2, max: 64, step: 1, value: 8 },
+      { key: 'mode', label: '取点', type: 'select', value: 'mid', options: [{ value: 'left', label: '左端点' }, { value: 'mid', label: '中点' }, { value: 'right', label: '右端点' }] }
+    ],
+    render(stage, p) {
+      const n = Math.max(2, Math.min(64, Math.round(p.n))), dx = 4 / n;
+      let rects = '', approx = 0;
+      for (let i = 0; i < n; i++) {
+        const left = i * dx, sample = p.mode === 'left' ? left : p.mode === 'right' ? left + dx : left + dx / 2;
+        const h = f(sample);
+        approx += h * dx;
+        rects += `<rect x="${X(left)}" y="${Y(h)}" width="${X(left + dx) - X(left)}" height="${Y(0) - Y(h)}" fill="${ANIM_COLORS.pale}" fill-opacity=".55" stroke="#cdd8c2" stroke-width=".6"/>`;
+      }
+      let exact = 0; const fine = 4000;
+      for (let i = 0; i < fine; i++) { const x = 4 * i / fine; exact += f(x) * 4 / fine; }
+      const body = [
+        animLine(X(xd[0]), Y(0), X(xd[1]), Y(0)), animLine(X(0), Y(yd[0]), X(0), Y(yd[1])),
+        rects,
+        animPoly(animPlot(f, 0, 4, 160, map), { stroke: ANIM_COLORS.green, w: 2.4 }),
+        animText(X(0.1), Y(5.1), `近似和 ${approx.toFixed(3)}　精确值 ${exact.toFixed(3)}　误差 ${(approx - exact >= 0 ? '+' : '')}${(approx - exact).toFixed(3)}`, { size: 12, fill: ANIM_COLORS.muted, anchor: 'start' })
+      ].join('');
+      stage.innerHTML = animFrame(W, H, body, uid);
+    }
+  });
+})();
+
+/* 5. 栈：拖动步骤 */
+(function stackAnim() {
+  const uid = 'as', W = 640, H = 340, x = 250, y = 84, w = 130, h = 40;
+  const SEQ = [['push', 3], ['push', 8], ['push', 5], ['pop', 5], ['pop', 8], ['pop', 3]];
+  studyAnimation('cs-stack', {
+    title: '栈：拖动步骤看压栈与弹栈',
+    caption: '每一步只允许在栈顶操作：压入后 top 上移，弹出后 top 下移，最后进的最先出。',
+    params: [{ key: 'step', label: '执行步数', min: 0, max: 6, step: 1, value: 3 }],
+    render(stage, p) {
+      const steps = Math.round(p.step), stack = [];
+      for (let i = 0; i < steps; i++) { const [op, v] = SEQ[i]; if (op === 'push') stack.push(v); if (op === 'pop') stack.pop(); }
+      let boxes = '';
+      for (let i = 0; i < 5; i++) boxes += `<rect x="${x}" y="${y + i * h}" width="${w}" height="${h}" fill="${i < stack.length ? '#eef3e6' : '#fffefb'}" stroke="#d8dfd2"/>`;
+      const vals = stack.map((v, i) => animText(x + w / 2, y + i * h + 26, String(v), { size: 16 })).join('');
+      const last = steps ? SEQ[steps - 1] : null;
+      const body = [
+        boxes, vals,
+        animText(x + w + 14, y + 24, '← top', { size: 12, fill: ANIM_COLORS.gold, anchor: 'start' }),
+        animText(x + w / 2, y + 5 * h + 36, last ? `第 ${steps} 步：${last[0] === 'push' ? '压入 ' + last[1] : '弹出 ' + last[1]}` : '初始：空栈', { size: 13, fill: ANIM_COLORS.muted }),
+        animText(x + w / 2, y - 16, `栈内：${stack.length ? stack.join(' / ') : '（空）'}`, { size: 13 })
+      ].join('');
+      stage.innerHTML = animFrame(W, H, body, uid);
+    }
+  });
+})();
+
+function animParamHTML(param, value) {
+  if (param.type === 'select') {
+    return `<label class="anim-param"><span>${animEsc(param.label)}</span><select data-anim-param="${param.key}">${param.options.map(o => `<option value="${animEsc(o.value)}"${String(value) === String(o.value) ? ' selected' : ''}>${animEsc(o.label)}</option>`).join('')}</select></label>`;
+  }
+  return `<label class="anim-param"><span>${animEsc(param.label)}</span><input type="range" min="${param.min}" max="${param.max}" step="${param.step}" value="${value}" data-anim-param="${param.key}"><output data-anim-output="${param.key}">${value}</output></label>`;
+}
 
 function studyAnimationHTML(id) {
   const spec = STUDY_ANIMATIONS.get(id);
   if (!spec) return '';
-  return `<section class="study-animation" data-anim="${visEscape(id)}" aria-label="${visEscape(spec.title)}">
-    <div class="anim-head"><p class="anim-kicker">动画 · 可播放</p><h2 class="anim-title">${visEscape(spec.title)}</h2></div>
+  return `<section class="study-animation" data-anim="${animEsc(id)}" aria-label="${animEsc(spec.title)}">
+    <div class="anim-head"><p class="anim-kicker">动画 · 可调参数</p><h2 class="anim-title">${animEsc(spec.title)}</h2></div>
     <div class="anim-stage"></div>
     ${spec.caption ? `<p class="anim-caption">${spec.caption}</p>` : ''}
-    <div class="anim-controls"><button type="button" class="btn secondary" data-anim-play>▶ 播放</button><button type="button" class="btn secondary" data-anim-reset>重播</button><span class="anim-progress" aria-hidden="true"><span></span></span></div>
+    <div class="anim-params">${(spec.params || []).map(p => animParamHTML(p, p.value)).join('')}<button type="button" class="btn secondary anim-reset" data-anim-reset>恢复默认</button></div>
   </section>`;
 }
 
@@ -7625,53 +7651,42 @@ function mountStudyAnimations(root) {
     if (!spec) return;
     section.dataset.animReady = '1';
     const stage = section.querySelector('.anim-stage');
-    const api = spec.create(stage);
-    const playBtn = section.querySelector('[data-anim-play]');
-    const resetBtn = section.querySelector('[data-anim-reset]');
-    const bar = section.querySelector('.anim-progress > span');
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, start = 0, paused = false, progress = 0, elapsed = 0;
-    const DURATION = 5200;
-    function paint(t) {
-      progress = Math.max(0, Math.min(1, t));
-      api.set(progress);
-      if (bar) bar.style.width = (progress * 100).toFixed(1) + '%';
+    const values = {};
+    (spec.params || []).forEach(p => { values[p.key] = p.value; });
+    let frame = 0;
+    function draw() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        try { spec.render(stage, values); } catch (error) { stage.textContent = '这张图暂时无法绘制：' + error.message; }
+      });
     }
-    function frame(now) {
-      if (!start) start = now;
-      const t = ((paused ? elapsed : now - start) / DURATION);
-      if (t >= 1) { paint(1); playBtn.textContent = '▶ 重播'; return; }
-      paint(t);
-      raf = requestAnimationFrame(frame);
-    }
-    function play() {
-      cancelAnimationFrame(raf);
-      paused = false; start = 0; elapsed = 0;
-      playBtn.textContent = '⏸ 暂停';
-      raf = requestAnimationFrame(frame);
-    }
-    function pause() {
-      paused = true;
-      elapsed = progress * DURATION;
-      cancelAnimationFrame(raf);
-      playBtn.textContent = '▶ 继续';
-    }
-    playBtn.addEventListener('click', () => {
-      if (raf && !paused) pause();
-      else play();
+    section.querySelectorAll('[data-anim-param]').forEach(input => {
+      const key = input.dataset.animParam, param = (spec.params || []).find(p => p.key === key);
+      if (!param) return;
+      const out = section.querySelector(`[data-anim-output="${key}"]`);
+      const sync = () => {
+        values[key] = param.type === 'select' ? input.value : Number(input.value);
+        if (out && param.type !== 'select') out.textContent = param.step < 1 ? values[key].toFixed(2) : values[key];
+        draw();
+      };
+      input.addEventListener('input', sync);
+      input.addEventListener('change', sync);
     });
-    resetBtn.addEventListener('click', () => { cancelAnimationFrame(raf); paused = false; start = 0; play(); });
-    paint(reduce ? 0.6 : 0);
-    if (!reduce) {
-      const io = new IntersectionObserver(entries => {
-        if (entries.some(e => e.isIntersecting)) { play(); io.disconnect(); }
-      }, { threshold: 0.35 });
-      io.observe(section);
-    }
+    section.querySelector('[data-anim-reset]')?.addEventListener('click', () => {
+      (spec.params || []).forEach(p => {
+        values[p.key] = p.value;
+        const input = section.querySelector(`[data-anim-param="${p.key}"]`);
+        if (input) input.value = p.value;
+        const out = section.querySelector(`[data-anim-output="${p.key}"]`);
+        if (out && p.type !== 'select') out.textContent = p.step < 1 ? Number(p.value).toFixed(2) : p.value;
+      });
+      draw();
+    });
+    draw();
   });
 }
 
-/* 页面重绘后自动挂载动画 */
+/* 页面重绘后自动挂载 */
 (function () {
   if (typeof document === 'undefined') return;
   function start() {
@@ -7727,7 +7742,7 @@ function mountStudyAnimations(root) {
 
 ;
 /* build-info.js */
-if (typeof window !== 'undefined') window.__XUEZHI_BUILD__ = "139de1674ab1";
+if (typeof window !== 'undefined') window.__XUEZHI_BUILD__ = "6d8e7d92a774";
 
 ;
 /* app.js */

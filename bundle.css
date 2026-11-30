@@ -349,6 +349,16 @@ h1 + .course-switch{margin-top:-6px}
 .anim-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4d7f69,#2f5f4d);transition:width .08s linear}
 @media (prefers-reduced-motion: reduce){.anim-progress>span{transition:none}}
 
+/* 动画参数条 */
+.anim-params{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.anim-param{display:flex;align-items:center;gap:8px;font-size:12px;color:#5f6b63}
+.anim-param>span{white-space:nowrap;color:#6f7b74}
+.anim-param input[type=range]{width:132px;height:4px;accent-color:#2f5f4d;cursor:pointer}
+.anim-param select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;background:#fff;color:#33413a;font-family:inherit}
+.anim-param output{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.anim-reset{margin-left:auto;padding:6px 12px;font-size:12px;box-shadow:none}
+@media (max-width:720px){.anim-param input[type=range]{width:110px}.anim-reset{margin-left:0}}
+
 /* mobile.css */
 /* 手机/平板适配：顶部栏 + 抽屉导航，单列内容，标签横向滚动。加载顺序在其它样式之后。 */
 .nav-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:44px;height:44px;margin-left:8px;border:1px solid #cdd8cb;border-radius:10px;background:#eef3e9;cursor:pointer;padding:0}
