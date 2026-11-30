@@ -1,8 +1,8 @@
 {
-  "version": "2.4.8",
-  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.8/xuezhi-2.4.8-windows-x64.zip",
-  "filename": "xuezhi-2.4.8-windows-x64.zip",
-  "size": 339276155,
-  "sha256": "c5873b24fc8493f6f41bbdcea92b0f1fd0b3808ddf6e95c15f2dcf311e8800a2",
-  "notes": "高数和线代每日一题改用期末原题轮换，变式扩充至 42 个模板。"
+  "version": "2.4.9",
+  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.9/xuezhi-2.4.9-windows-x64.zip",
+  "filename": "xuezhi-2.4.9-windows-x64.zip",
+  "size": 335513873,
+  "sha256": "67568e0643ce88b456f52902372e2978e8a5e770240cec5e7065d7e5876fba41",
+  "notes": "修复检查更新连通性与提示；每日一题改用期末原题轮换。"
 }
