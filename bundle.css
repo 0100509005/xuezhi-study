@@ -304,6 +304,51 @@ details p{font-size:13px;color:#5f6b63}
 /* 顶部日期弱化 */
 .topline span:last-child{color:#a4ada6;letter-spacing:.4px}
 
+/* 桌面端收敛：固定栅格、单一层级、克制动效 */
+main{max-width:1080px;padding:44px 48px 80px}
+.lesson-layout{grid-template-columns:minmax(0,720px) 260px;gap:40px}
+.hero h1{font-size:44px}
+h1{font-size:38px}
+h2{font-size:21px}
+.panel{padding:28px 30px;box-shadow:0 1px 2px rgba(29,40,35,.035),0 10px 30px -24px rgba(29,40,35,.25)}
+.panel:hover{box-shadow:0 1px 2px rgba(29,40,35,.04),0 16px 40px -26px rgba(29,40,35,.28)}
+.course-card:hover{transform:none;box-shadow:0 2px 4px rgba(29,40,35,.05),0 18px 40px -26px rgba(29,40,35,.3);border-color:rgba(47,95,77,.16)}
+.btn:hover,.choice:hover{transform:none}
+.choice:hover{border-color:rgba(47,95,77,.24);background:#fcfbf7;box-shadow:none}
+.feedback{background:#fbf3f0;border-color:rgba(154,75,63,.18);color:#7a4033}
+.feedback.correct{background:#f1f5ee;border-color:rgba(63,107,82,.22);color:#31543f}
+.daily-trace{background:#faf6ee;border-left-color:rgba(176,138,82,.4)}
+.pill{border-color:rgba(29,40,35,.07)}
+
+/* 导航合并后的控件 */
+.nav-more{margin-left:auto;border:1px solid var(--line);background:#fff;color:#5f6b63;border-radius:10px;padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer;transition:border-color .18s ease,color .18s ease}
+.nav-more:hover{border-color:rgba(47,95,77,.25);color:var(--green)}
+.course-tabs{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.course-switch{display:inline-flex;gap:4px;margin:0 0 18px 18px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff;vertical-align:middle;border-bottom:1px solid var(--line)}
+.course-switch a{padding:5px 14px;border-radius:999px;font-size:12px;color:#7c877f;border:0}
+.course-switch a.selected,.course-switch a[aria-current="page"]{background:#eff3ea;color:var(--green);font-weight:600}
+h1 + .course-switch{margin-top:-6px}
+
+/* 嵌套图解不再当第二层卡片 */
+.study-visual{border:0;border-left:2px solid rgba(47,95,77,.28);border-radius:0 14px 14px 0;background:#fbfaf5;box-shadow:none;padding:22px 24px}
+.study-visual:hover{box-shadow:none}
+.visual-read{background:#f4f4ea}
+@media (max-width:1180px){.lesson-layout{grid-template-columns:1fr}.right-panel{display:none}}
+
+/* 动画讲解块 */
+.study-animation{margin:26px 0;padding:22px 24px 18px;border:1px solid var(--line);border-radius:18px;background:#fffefb;box-shadow:0 1px 2px rgba(29,40,35,.03),0 14px 34px -28px rgba(29,40,35,.28)}
+.anim-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.anim-kicker{margin:0;font-size:10px;letter-spacing:2.6px;color:#8a6a3f;font-weight:600}
+.anim-title{margin:0;font-size:19px;font-family:'Noto Serif SC',serif;font-weight:600}
+.anim-stage{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.anim-svg{display:block;width:100%;height:auto}
+.anim-caption{margin:12px 0 0;font-size:13px;line-height:1.85;color:#4d5b54}
+.anim-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.anim-controls .btn{padding:8px 14px;font-size:12px;box-shadow:none}
+.anim-progress{flex:1;height:3px;background:#eceee7;border-radius:99px;overflow:hidden}
+.anim-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4d7f69,#2f5f4d);transition:width .08s linear}
+@media (prefers-reduced-motion: reduce){.anim-progress>span{transition:none}}
+
 /* mobile.css */
 /* 手机/平板适配：顶部栏 + 抽屉导航，单列内容，标签横向滚动。加载顺序在其它样式之后。 */
 .nav-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:44px;height:44px;margin-left:8px;border:1px solid #cdd8cb;border-radius:10px;background:#eef3e9;cursor:pointer;padding:0}

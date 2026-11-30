@@ -4947,7 +4947,7 @@ function chemPointNavigation(point,reviewOnly=false){const list=reviewOnly?chemR
 function showChemPoint(id,reviewOnly=false){
  const p=chemistryPoint(id);if(!p||(reviewOnly&&!chemPriority(p.id)))return notFound();state.last=p.id;if(reviewOnly)state.chemFocusLast=p.id;save();
  const t=chemTermById(p.termId),list=reviewOnly?chemReviewPoints():CHEM_TERM_LESSONS,index=list.indexOf(p),inChapter=list.filter(x=>x.chapterNumber===p.chapterNumber),key=PRACTICE_TOPICS.has(p.id);
- shell(`<div class="crumb"><a href="${reviewOnly?'#chem-exam-review':'#course/chemistry'}">← ${reviewOnly?'考前复习':'大学化学'}</a> / <a href="${reviewOnly?'#chem-exam-review':'#chem-terms/chapter-'+p.chapterNumber}">${escapeHTML(p.chapter)}</a></div>${chemPointReturn()}<p class="eyebrow">${reviewOnly?'考前复习 · 仅红黄重点 · ':''}知识点 ${index+1} / ${list.length} · 本章 ${inChapter.indexOf(p)+1} / ${inChapter.length}${key?' · 配随机练习':''}</p><h1 class="point-title">${escapeHTML(p.title)} ${chemPriorityBadge(p.id)}</h1><div class="lesson-layout"><div>${studyModeToolbar()}${chemPriorityHTML(p.id)}<section class="panel beginner-guide"><span class="pill">${key?'理解 + 三题检验':'先备概念'}</span><h2>这个概念在说什么</h2><p class="concept-lead">${escapeHTML(t.meaning)}</p><h2>它怎么来的 / 怎样理解</h2><p class="point-text">${escapeHTML(t.why)}</p>${studyVisualHTML(t.id)}${chemistryTermTeachingHTML(t)}${t.formula?`<h2>公式 / 规则</h2><div class="formula">${escapeHTML(t.formula)}</div>`:''}${t.symbols.length?`<div class="table-wrap"><table class="notation-table"><caption>符号、单位与约定</caption><thead><tr><th scope="col">符号</th><th scope="col">含义与单位</th></tr></thead><tbody>${t.symbols.map(([s,d])=>`<tr><th scope="row">${escapeHTML(s)}</th><td>${escapeHTML(d)}</td></tr>`).join('')}</tbody></table></div>`:''}<div class="worked-example"><h2>看一个例子</h2><p class="point-text">${escapeHTML(t.example)}</p></div><div class="misconception"><strong>适用条件与易错点：</strong>${escapeHTML(t.caution)}</div>${chemistryOrbitalTable(t.id)}${sourcesHTML(t.sources)}</section>${chemNewExamTeaching(p)}${studyDetailHTML(p)}${key?lessonPracticeHTML(p):'<section class="panel point-reading-note"><strong>本页先建立概念。</strong><p>看明白后可标记已学，再继续下一个知识点；部分知识点另配三题随机练习。</p></section>'}${chemDailyExamHTML(p)}<div class="point-reading-actions"><button class="btn secondary" id="pointReadToggle" aria-pressed="${chemPointRead(p.id)}">${chemPointRead(p.id)?'✓ 已标记学过':'标记本知识点已学'}</button><span class="condition">已学标记与练习通过分开记录。</span></div>${chemPointNavigation(p,reviewOnly)}</div><div class="panel side-panel point-sidebar"><span class="label">学习坐标</span><p>当前第 ${index+1} 个知识点<br>本章第 ${inChapter.indexOf(p)+1} / ${inChapter.length} 个</p><label for="pointJump" class="label">跳到本章其他知识点</label><select id="pointJump" aria-label="跳到本章知识点">${inChapter.map(x=>`<option value="${x.termId}" ${x.id===p.id?'selected':''}>${escapeHTML(x.title)}</option>`).join('')}</select><p class="condition">${reviewOnly?'考前复习入口会记住本次复习位置；前后跳转仅包含红黄重点。':'退出后，首页“继续学习”会回到这里。'}</p><button id="reviewToggle" class="btn secondary"></button><a class="btn secondary" href="${reviewOnly?'#chem-exam-review':'#chem-terms/chapter-'+p.chapterNumber}">${reviewOnly?'考前复习目录':'本章知识点目录'} →</a>${reviewOnly?'<a href="#course/chemistry" class="point-core-link">退出考前复习，查看全部内容 →</a>':'<a href="#chem-core" class="point-core-link">原 27 个综合概念与练习 →</a>'}</div></div>`,reviewOnly?'大学化学 · 考前复习':'大学化学 · 知识点学习');
+ shell(`<div class="crumb"><a href="${reviewOnly?'#chem-exam-review':'#course/chemistry'}">← ${reviewOnly?'考前复习':'大学化学'}</a> / <a href="${reviewOnly?'#chem-exam-review':'#chem-terms/chapter-'+p.chapterNumber}">${escapeHTML(p.chapter)}</a></div>${chemPointReturn()}<p class="eyebrow">${reviewOnly?'考前复习 · 仅红黄重点 · ':''}知识点 ${index+1} / ${list.length} · 本章 ${inChapter.indexOf(p)+1} / ${inChapter.length}${key?' · 配随机练习':''}</p><h1 class="point-title">${escapeHTML(p.title)} ${chemPriorityBadge(p.id)}</h1><div class="lesson-layout"><div>${studyModeToolbar()}${chemPriorityHTML(p.id)}<section class="panel beginner-guide"><span class="pill">${key?'理解 + 三题检验':'先备概念'}</span><h2>这个概念在说什么</h2><p class="concept-lead">${escapeHTML(t.meaning)}</p><h2>它怎么来的 / 怎样理解</h2><p class="point-text">${escapeHTML(t.why)}</p>${typeof studyAnimationHTML==='function'&&studyAnimationHTML(t.id)?studyAnimationHTML(t.id):studyVisualHTML(t.id)}${chemistryTermTeachingHTML(t)}${t.formula?`<h2>公式 / 规则</h2><div class="formula">${escapeHTML(t.formula)}</div>`:''}${t.symbols.length?`<div class="table-wrap"><table class="notation-table"><caption>符号、单位与约定</caption><thead><tr><th scope="col">符号</th><th scope="col">含义与单位</th></tr></thead><tbody>${t.symbols.map(([s,d])=>`<tr><th scope="row">${escapeHTML(s)}</th><td>${escapeHTML(d)}</td></tr>`).join('')}</tbody></table></div>`:''}<div class="worked-example"><h2>看一个例子</h2><p class="point-text">${escapeHTML(t.example)}</p></div><div class="misconception"><strong>适用条件与易错点：</strong>${escapeHTML(t.caution)}</div>${chemistryOrbitalTable(t.id)}${sourcesHTML(t.sources)}</section>${chemNewExamTeaching(p)}${studyDetailHTML(p)}${key?lessonPracticeHTML(p):'<section class="panel point-reading-note"><strong>本页先建立概念。</strong><p>看明白后可标记已学，再继续下一个知识点；部分知识点另配三题随机练习。</p></section>'}${chemDailyExamHTML(p)}<div class="point-reading-actions"><button class="btn secondary" id="pointReadToggle" aria-pressed="${chemPointRead(p.id)}">${chemPointRead(p.id)?'✓ 已标记学过':'标记本知识点已学'}</button><span class="condition">已学标记与练习通过分开记录。</span></div>${chemPointNavigation(p,reviewOnly)}</div><div class="panel side-panel point-sidebar"><span class="label">学习坐标</span><p>当前第 ${index+1} 个知识点<br>本章第 ${inChapter.indexOf(p)+1} / ${inChapter.length} 个</p><label for="pointJump" class="label">跳到本章其他知识点</label><select id="pointJump" aria-label="跳到本章知识点">${inChapter.map(x=>`<option value="${x.termId}" ${x.id===p.id?'selected':''}>${escapeHTML(x.title)}</option>`).join('')}</select><p class="condition">${reviewOnly?'考前复习入口会记住本次复习位置；前后跳转仅包含红黄重点。':'退出后，首页“继续学习”会回到这里。'}</p><button id="reviewToggle" class="btn secondary"></button><a class="btn secondary" href="${reviewOnly?'#chem-exam-review':'#chem-terms/chapter-'+p.chapterNumber}">${reviewOnly?'考前复习目录':'本章知识点目录'} →</a>${reviewOnly?'<a href="#course/chemistry" class="point-core-link">退出考前复习，查看全部内容 →</a>':'<a href="#chem-core" class="point-core-link">原 27 个综合概念与练习 →</a>'}</div></div>`,reviewOnly?'大学化学 · 考前复习':'大学化学 · 知识点学习');
  $('#pointReadToggle').addEventListener('click',()=>{state.chemRead=chemPointRead(p.id)?state.chemRead.filter(x=>x!==p.id):[...(state.chemRead||[]),p.id];save();$('#pointReadToggle').textContent=chemPointRead(p.id)?'✓ 已标记学过':'标记本知识点已学';$('#pointReadToggle').setAttribute('aria-pressed',String(chemPointRead(p.id)));});
  $('#pointJump').addEventListener('change',()=>{location.hash=chemStudyURL(chemistryPoint($('#pointJump').value),reviewOnly);});
  const update=bindReview(p);if(key)bindLessonPractice(p,update);
@@ -6267,7 +6267,7 @@ function studyVisualHTML(id) {
   const read = v.read && v.read.length
     ? `<div class="visual-read"><p class="visual-read-title">怎么读这张${v.figure ? '图' : '表'}</p><ol>${v.read.map(s => `<li>${s}</li>`).join('')}</ol></div>`
     : '';
-  return `<div class="study-visual" role="group" aria-label="${visEscape(v.title)}"><p class="visual-kicker">图解 · ${visEscape(v.kind || '示意')}</p><h2 class="visual-title">${visEscape(v.title)}</h2>${figure}${table}${read}</div>`;
+  return `<div class="study-visual" role="group" aria-label="${visEscape(v.title)}"><p class="visual-kicker">${v.figure ? '图像 · 图解' : '表格 · 对照'} · ${visEscape(v.kind || '示意')}</p><h2 class="visual-title">${visEscape(v.title)}</h2>${figure}${table}${read}</div>`;
 }
 function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
 
@@ -7109,6 +7109,40 @@ function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
   });
 })();
 
+/* 滴定曲线：强酸强碱滴定，标出化学计量点与指示剂变色范围 */
+(function titrationVisual() {
+  const uid = 'vis-titration', box = { x0: 84, x1: 580, y0: 44, y1: 280 }, xd = [0, 50], yd = [0, 14];
+  const map = svgMap(box, xd, yd);
+  const pH = v => v <= 0 ? 1 : 14 / (1 + Math.exp(-(v - 25) / 2.2));
+  const X = v => map(v, 0)[0], Y = p => map(0, p)[1];
+  const eqX = X(25);
+  const body = [
+    svgLine(...map(0, 0), ...map(50, 0), { stroke: SVIS.soft, w: 1.2, marker: uid + '-a' }),
+    svgLine(...map(0, 0), ...map(0, 14), { stroke: SVIS.soft, w: 1.2, marker: uid + '-a' }),
+    svgBox(X(0) + 2, Y(4.4), X(50) - X(0) - 4, Math.abs(Y(3.1) - Y(4.4)), { fill: '#f0dcc0', opacity: 0.55, rx: 0 }),
+    svgBox(X(0) + 2, Y(10), X(50) - X(0) - 4, Math.abs(Y(8.2) - Y(10)), { fill: '#e7d3d3', opacity: 0.5, rx: 0 }),
+    svgPlot(pH, 0.2, 49.8, 160, map, { stroke: SVIS.green, w: 2.6 }),
+    svgLine(eqX, Y(0), eqX, Y(14), { stroke: SVIS.gold, w: 1.5, dash: '5 4' }),
+    svgDot(eqX, Y(7), { fill: SVIS.gold, r: 4.2 }),
+    svgText(eqX + 8, Y(7.8), '化学计量点 pH = 7', { size: 11, fill: SVIS.gold, anchor: 'start' }),
+    svgText(X(48), Y(4.0), '甲基橙 3.1–4.4', { size: 10.5, fill: SVIS.warm, anchor: 'end' }),
+    svgText(X(48), Y(9.3), '酚酞 8.2–10.0', { size: 10.5, fill: SVIS.deep, anchor: 'end' }),
+    svgText(map(50, 0)[0] - 4, map(50, 0)[1] + 20, 'V(NaOH) / mL', { size: 11, fill: SVIS.muted, anchor: 'end' }),
+    svgText(map(0, 14)[0] - 12, map(0, 14)[1] + 4, 'pH', { size: 12, fill: SVIS.muted })
+  ].join('');
+  visual('titration', {
+    title: '滴定曲线：pH 在计量点附近突然跳变',
+    kind: '曲线示意',
+    figure: svgSvg(uid, 640, 320, '强酸被强碱滴定时 pH 随体积变化，计量点附近出现陡峭跃变', body),
+    caption: '横轴是滴入体积，纵轴是 pH。计量点附近曲线几乎竖直，所以指示剂只要变色范围落在跃变区间内，就能准确指示终点。',
+    read: [
+      '曲线左段平缓变化，说明缓冲或剩余酸较多时 pH 对体积不敏感。',
+      '虚线位置是化学计量点，此处酸与碱恰好完全反应。',
+      '两种指示剂的变色范围都落在跃变内，因此都可以用于这一滴定。'
+    ]
+  });
+})();
+
 ;
 /* visual-computer.js */
 /* 计算机基础图解：把存储结构、数据结构和常见顺序画出来。 */
@@ -7354,6 +7388,303 @@ function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
   });
 })();
 
+/* 网络分层：四层模型与每层的典型协议 */
+(function protocolLayersVisual() {
+  const uid = 'vis-protocol', x = 150, w = 340, y0 = 58, h = 52, gap = 6;
+  const layers = [
+    { name: '应用层', desc: 'HTTP、DNS、SMTP', fill: '#eef2e6' },
+    { name: '传输层', desc: 'TCP、UDP', fill: '#e6ecdf' },
+    { name: '网络层', desc: 'IP、ICMP、路由选择', fill: '#dfe6d6' },
+    { name: '链路层', desc: '以太网、Wi-Fi、ARP', fill: '#d7e0cd' }
+  ];
+  let body = '';
+  layers.forEach((l, i) => {
+    const y = y0 + i * (h + gap);
+    body += svgBox(x, y, w, h, { fill: l.fill, stroke: SVIS.soft, rx: 8 });
+    body += svgText(x + 18, y + 22, l.name, { size: 14, fill: SVIS.ink, anchor: 'start', weight: '600' });
+    body += svgText(x + 18, y + 41, l.desc, { size: 11.5, fill: SVIS.muted, anchor: 'start' });
+  });
+  body += svgLine(x + w + 16, y0 + h / 2, x + w + 16, y0 + 3 * (h + gap) + h / 2, { stroke: SVIS.warm, w: 2, marker: uid + '-g' });
+  body += svgText(x + w + 26, y0 + 2 * (h + gap) - 6, '发送：逐层封装', { size: 11, fill: SVIS.warm, anchor: 'start' });
+  body += svgLine(x - 16, y0 + 3 * (h + gap) + h / 2, x - 16, y0 + h / 2, { stroke: SVIS.green, w: 2, marker: uid + '-a' });
+  body += svgText(x - 26, y0 + 2 * (h + gap) + 12, '接收：逐层拆封', { size: 11, fill: SVIS.green, anchor: 'end' });
+  visual('cs-protocol', {
+    title: '网络分层：每层只做一件事',
+    kind: '结构示意',
+    figure: svgSvg(uid, 640, 300, '应用层、传输层、网络层、链路层依次封装与拆封', body),
+    caption: '发送方从应用层往下，每层加自己的头部；接收方从链路层往上，每层拆掉对应头部。分层让协议可以独立替换。',
+    read: [
+      '越靠上越接近用户业务，越靠下越接近物理传输。',
+      '每一层只使用下一层提供的服务，不关心下一层内部怎么实现。',
+      '同层通信看起来像“直接对话”，实际数据要穿过下面所有层。'
+    ]
+  });
+})();
+
+;
+/* study-animations.js */
+/* 动画讲解：每个动画自带播放/暂停/重播，尊重“减少动态效果”偏好。 */
+const STUDY_ANIMATIONS = new Map();
+function studyAnimation(id, spec) { STUDY_ANIMATIONS.set(id, spec); }
+
+const ANIM_COLORS = { ink: '#1d2823', green: '#2f5f4d', soft: '#9bb28e', gold: '#b08a52', warm: '#bd7a3c', pale: '#dfe6d6' };
+
+(function () {
+  function svgFrame(w, h, inner) {
+    return `<svg class="anim-svg" viewBox="0 0 ${w} ${h}" role="img" aria-hidden="true">${inner}</svg>`;
+  }
+  function axis(x0, y0, x1, y1) {
+    return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#c9d3c6" stroke-width="1.2"/>`;
+  }
+
+  /* 1. 割线随 h 变小转为切线 */
+  (function derivative() {
+    const W = 640, H = 330, box = { x0: 76, x1: 560, y0: 40, y1: 280 }, xd = [-0.3, 3.1], yd = [-1, 9.6];
+    const X = x => box.x0 + (x - xd[0]) / (xd[1] - xd[0]) * (box.x1 - box.x0);
+    const Y = y => box.y1 - (y - yd[0]) / (yd[1] - yd[0]) * (box.y1 - box.y0);
+    const f = x => x * x, a = 1, tangent = mapLine(2);
+    function mapLine(slope) { return { from: X(a - 0.5), to: X(a + 1.9), y: x => Y(f(a) + slope * (x - a)) }; }
+    const curve = (() => { const pts = []; for (let i = 0; i <= 80; i++) { const x = i / 80 * 3; pts.push(`${X(x).toFixed(1)},${Y(f(x)).toFixed(1)}`); } return pts.join(' '); })();
+    const svg = svgFrame(W, H, [
+      axis(X(xd[0]), Y(0), X(xd[1]), Y(0)), axis(X(0), Y(yd[0]), X(0), Y(yd[1])),
+      `<polyline points="${curve}" fill="none" stroke="${ANIM_COLORS.green}" stroke-width="2.4"/>`,
+      `<line id="ad-tan" x1="${tangent.from}" y1="${tangent.y(a - 0.5)}" x2="${tangent.to}" y2="${tangent.y(a + 1.9)}" stroke="${ANIM_COLORS.gold}" stroke-width="2.2"/>`,
+      `<line id="ad-sec" x1="${X(a - 0.3)}" y1="${Y(f(a))}" x2="${X(a + 1.4)}" y2="${Y(f(a + 1.4))}" stroke="${ANIM_COLORS.warm}" stroke-width="2.2" stroke-dasharray="7 5"/>`,
+      `<circle cx="${X(a)}" cy="${Y(f(a))}" r="4" fill="${ANIM_COLORS.green}"/>`,
+      `<circle id="ad-q" cx="${X(a + 1.4)}" cy="${Y(f(a + 1.4))}" r="3.6" fill="#fff" stroke="${ANIM_COLORS.warm}" stroke-width="1.6"/>`,
+      `<text x="${X(0.15)}" y="${Y(8.8)}" fill="#6f7b74" font-size="13" font-family="Microsoft YaHei">h 从 1.4 逐渐缩到 0，割线转到切线</text>`,
+      `<text id="ad-label" x="${X(2.35)}" y="${Y(8.0)}" fill="${ANIM_COLORS.warm}" font-size="12" font-family="Microsoft YaHei">h = 1.40　割线斜率 3.40</text>`
+    ].join(''));
+    studyAnimation('derivative', {
+      title: '割线怎样转成切线',
+      caption: '让 h 从 1.4 慢慢变小，观察割线（虚线）绕 a 点转动，最后与切线（金色）重合。',
+      note: '动画 · 可播放',
+      create(stage) {
+        stage.innerHTML = svg;
+        const sec = stage.querySelector('#ad-sec'), q = stage.querySelector('#ad-q'), label = stage.querySelector('#ad-label');
+        function set(t) {
+          const h = 0.06 + (1.4 - 0.06) * (1 - t);
+          const qx = X(a + h), qy = Y(f(a + h)), slope = (f(a + h) - f(a)) / h;
+          const from = a - 0.3, to = a + h + 0.3;
+          sec.setAttribute('x1', X(from)); sec.setAttribute('y1', Y(f(a) + slope * (from - a)));
+          sec.setAttribute('x2', X(to)); sec.setAttribute('y2', Y(f(a) + slope * (to - a)));
+          q.setAttribute('cx', qx); q.setAttribute('cy', qy);
+          label.textContent = `h = ${h.toFixed(2)}　割线斜率 ${slope.toFixed(2)}`;
+        }
+        return { set };
+      }
+    });
+  })();
+
+  /* 2. 泰勒多项式逐阶贴合 */
+  (function taylor() {
+    const W = 640, H = 330, box = { x0: 90, x1: 570, y0: 44, y1: 276 }, xd = [-3.2, 3.2], yd = [-2.6, 2.6];
+    const X = x => box.x0 + (x - xd[0]) / (xd[1] - xd[0]) * (box.x1 - box.x0);
+    const Y = y => box.y1 - (y - yd[0]) / (yd[1] - yd[0]) * (box.y1 - box.y0);
+    const path = fn => { const pts = []; for (let i = 0; i <= 160; i++) { const x = -3.15 + i / 160 * 6.3; pts.push(`${X(x).toFixed(1)},${Y(fn(x)).toFixed(1)}`); } return pts.join(' '); };
+    const t1 = x => x, t3 = x => x - x ** 3 / 6, t5 = x => x - x ** 3 / 6 + x ** 5 / 120;
+    const svg = svgFrame(W, H, [
+      axis(X(-3.2), Y(0), X(3.2), Y(0)), axis(X(0), Y(-2.5), X(0), Y(2.5)),
+      `<polyline points="${path(Math.sin)}" fill="none" stroke="${ANIM_COLORS.green}" stroke-width="2.6"/>`,
+      `<polyline id="at-1" points="${path(t1)}" fill="none" stroke="#9aa49d" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>`,
+      `<polyline id="at-3" points="${path(t3)}" fill="none" stroke="${ANIM_COLORS.warm}" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>`,
+      `<polyline id="at-5" points="${path(t5)}" fill="none" stroke="${ANIM_COLORS.gold}" stroke-width="2.4" opacity="0"/>`,
+      `<text x="${X(-3.1)}" y="${Y(2.35)}" fill="#6f7b74" font-size="13" font-family="Microsoft YaHei">多项式阶数越高，贴合范围越大</text>`,
+      `<text id="at-label" x="${X(0.2)}" y="${Y(-2.3)}" fill="${ANIM_COLORS.gold}" font-size="12" font-family="Microsoft YaHei">T₁ = x</text>`
+    ].join(''));
+    studyAnimation('taylor', {
+      title: '多项式一步步贴合正弦曲线',
+      caption: '从 T₁ = x 开始，加上 x³、x⁵ 项，绿色曲线与多项式在原点附近越来越重合。',
+      note: '动画 · 可播放',
+      create(stage) {
+        stage.innerHTML = svg;
+        const layers = [['#at-1', 'T₁ = x'], ['#at-3', 'T₃ = x − x³/6'], ['#at-5', 'T₅ 再加 x⁵/120']];
+        const label = stage.querySelector('#at-label');
+        function set(t) {
+          const stageIndex = t < 0.34 ? 0 : t < 0.67 ? 1 : 2;
+          layers.forEach(([sel, text], i) => {
+            const el = stage.querySelector(sel);
+            const on = i <= stageIndex;
+            el.setAttribute('opacity', on ? (i === stageIndex ? 1 : 0.35) : 0);
+            if (i === stageIndex) label.textContent = text;
+          });
+        }
+        return { set };
+      }
+    });
+  })();
+
+  /* 3. 矩阵把网格连续拉斜 */
+  (function matrix() {
+    const W = 640, H = 330, ox = 190, oy = 250, scale = 62, A = [[1.55, 0.75], [0.25, 1.3]];
+    const P = (x, y) => [ox + x * scale, oy - y * scale];
+    const apply = (t, x, y) => [x + (A[0][0] * x + A[0][1] * y - x) * t, y + (A[1][0] * x + A[1][1] * y - y) * t];
+    let lines = '';
+    for (let i = -1; i <= 2; i++) {
+      lines += `<line data-i="${i}" x1="${P(i, -1)[0]}" y1="${P(i, -1)[1]}" x2="${P(i, 2)[0]}" y2="${P(i, 2)[1]}" stroke="#dfe6d6" stroke-width="1.1"/>`;
+      lines += `<line data-j="${i}" x1="${P(-1, i)[0]}" y1="${P(-1, i)[1]}" x2="${P(2, i)[0]}" y2="${P(2, i)[1]}" stroke="#e3e9da" stroke-width="1.1"/>`;
+    }
+    const svg = svgFrame(W, H, [
+      lines,
+      `<line id="am-e1" x1="${P(0, 0)[0]}" y1="${P(0, 0)[1]}" x2="${P(1, 0)[0]}" y2="${P(1, 0)[1]}" stroke="${ANIM_COLORS.gold}" stroke-width="2.6"/>`,
+      `<line id="am-e2" x1="${P(0, 0)[0]}" y1="${P(0, 0)[1]}" x2="${P(0, 1)[0]}" y2="${P(0, 1)[1]}" stroke="${ANIM_COLORS.green}" stroke-width="2.6"/>`,
+      `<text x="${P(-1.4, 2.2)[0]}" y="${P(-1.4, 2.2)[1]}" fill="#6f7b74" font-size="13" font-family="Microsoft YaHei">t 从 0 到 1，网格由正交被拉斜</text>`
+    ].join(''));
+    studyAnimation('matrix', {
+      title: '矩阵连续作用在网格上',
+      caption: '拖动时间轴：t = 0 是原网格，t = 1 是乘 A 之后的网格，两条基向量也随之转动。',
+      note: '动画 · 可播放',
+      create(stage) {
+        stage.innerHTML = svg;
+        const e1 = stage.querySelector('#am-e1'), e2 = stage.querySelector('#am-e2');
+        const hLines = [...stage.querySelectorAll('[data-i]')], vLines = [...stage.querySelectorAll('[data-j]')];
+        function set(t) {
+          hLines.forEach(el => {
+            const i = +el.dataset.i;
+            const p1 = P(...apply(t, i, -1)), p2 = P(...apply(t, i, 2));
+            el.setAttribute('x1', p1[0]); el.setAttribute('y1', p1[1]); el.setAttribute('x2', p2[0]); el.setAttribute('y2', p2[1]);
+          });
+          vLines.forEach(el => {
+            const j = +el.dataset.j;
+            const p1 = P(...apply(t, -1, j)), p2 = P(...apply(t, 2, j));
+            el.setAttribute('x1', p1[0]); el.setAttribute('y1', p1[1]); el.setAttribute('x2', p2[0]); el.setAttribute('y2', p2[1]);
+          });
+          const e1p = P(...apply(t, 1, 0)), e2p = P(...apply(t, 0, 1));
+          e1.setAttribute('x2', e1p[0]); e1.setAttribute('y2', e1p[1]);
+          e2.setAttribute('x2', e2p[0]); e2.setAttribute('y2', e2p[1]);
+        }
+        return { set };
+      }
+    });
+  })();
+
+  /* 4. 栈：压栈与弹栈 */
+  (function stack() {
+    const W = 640, H = 330, x = 250, y = 90, w = 130, h = 40;
+    let boxes = '';
+    for (let i = 0; i < 5; i++) boxes += `<rect x="${x}" y="${y + i * h}" width="${w}" height="${h}" fill="#fffefb" stroke="#d8dfd2"/>`;
+    const svg = svgFrame(W, H, [
+      boxes,
+      `<text id="as-top" x="${x + w + 14}" y="${y + 24}" fill="${ANIM_COLORS.gold}" font-size="12" font-family="Microsoft YaHei">← top</text>`,
+      `<text id="as-state" x="${x + w / 2}" y="${y + 5 * h + 40}" fill="#6f7b74" font-size="13" text-anchor="middle" font-family="Microsoft YaHei">空栈</text>`
+    ].join(''));
+    studyAnimation('cs-stack', {
+      title: '栈的压入与弹出',
+      caption: '按顺序压入 3、8、5，再逐个弹出：最后进去的 5 最先出来。',
+      note: '动画 · 可播放',
+      create(stage) {
+        stage.innerHTML = svg;
+        const state = stage.querySelector('#as-state'), top = stage.querySelector('#as-top');
+        function set(t) {
+          const total = Math.round(t * 8);
+          const stack = [];
+          const seq = [['push', 3], ['push', 8], ['push', 5], ['pop', 5], ['pop', 8], ['pop', 3], ['idle', 0], ['idle', 0]];
+          for (let i = 0; i < Math.min(total, seq.length); i++) {
+            const [op, v] = seq[i];
+            if (op === 'push') stack.push(v);
+            if (op === 'pop') stack.pop();
+          }
+          const svgEl = stage.querySelector('svg');
+          svgEl.querySelectorAll('[data-val]').forEach(n => n.remove());
+          stack.forEach((v, i) => {
+            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text.setAttribute('data-val', '1');
+            text.setAttribute('x', x + w / 2); text.setAttribute('y', y + i * h + 26);
+            text.setAttribute('text-anchor', 'middle'); text.setAttribute('font-size', '16');
+            text.setAttribute('fill', ANIM_COLORS.ink); text.textContent = v;
+            svgEl.appendChild(text);
+          });
+          const idx = Math.min(total, seq.length) - 1;
+          const current = idx >= 0 ? seq[idx][0] : 'idle';
+          state.textContent = stack.length ? `栈内 ${stack.join(' / ')}　·　${current === 'push' ? '刚压入 ' + seq[idx][1] : current === 'pop' ? '刚弹出 ' + seq[idx][1] : '完成'}` : '空栈';
+          top.setAttribute('y', stack.length ? y + 24 : y + 24);
+          top.textContent = stack.length ? '← top' : '← top（空）';
+        }
+        return { set };
+      }
+    });
+  })();
+})();
+
+function studyAnimationHTML(id) {
+  const spec = STUDY_ANIMATIONS.get(id);
+  if (!spec) return '';
+  return `<section class="study-animation" data-anim="${visEscape(id)}" aria-label="${visEscape(spec.title)}">
+    <div class="anim-head"><p class="anim-kicker">动画 · 可播放</p><h2 class="anim-title">${visEscape(spec.title)}</h2></div>
+    <div class="anim-stage"></div>
+    ${spec.caption ? `<p class="anim-caption">${spec.caption}</p>` : ''}
+    <div class="anim-controls"><button type="button" class="btn secondary" data-anim-play>▶ 播放</button><button type="button" class="btn secondary" data-anim-reset>重播</button><span class="anim-progress" aria-hidden="true"><span></span></span></div>
+  </section>`;
+}
+
+function mountStudyAnimations(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-anim]').forEach(section => {
+    if (section.dataset.animReady) return;
+    const spec = STUDY_ANIMATIONS.get(section.dataset.anim);
+    if (!spec) return;
+    section.dataset.animReady = '1';
+    const stage = section.querySelector('.anim-stage');
+    const api = spec.create(stage);
+    const playBtn = section.querySelector('[data-anim-play]');
+    const resetBtn = section.querySelector('[data-anim-reset]');
+    const bar = section.querySelector('.anim-progress > span');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0, start = 0, paused = false, progress = 0, elapsed = 0;
+    const DURATION = 5200;
+    function paint(t) {
+      progress = Math.max(0, Math.min(1, t));
+      api.set(progress);
+      if (bar) bar.style.width = (progress * 100).toFixed(1) + '%';
+    }
+    function frame(now) {
+      if (!start) start = now;
+      const t = ((paused ? elapsed : now - start) / DURATION);
+      if (t >= 1) { paint(1); playBtn.textContent = '▶ 重播'; return; }
+      paint(t);
+      raf = requestAnimationFrame(frame);
+    }
+    function play() {
+      cancelAnimationFrame(raf);
+      paused = false; start = 0; elapsed = 0;
+      playBtn.textContent = '⏸ 暂停';
+      raf = requestAnimationFrame(frame);
+    }
+    function pause() {
+      paused = true;
+      elapsed = progress * DURATION;
+      cancelAnimationFrame(raf);
+      playBtn.textContent = '▶ 继续';
+    }
+    playBtn.addEventListener('click', () => {
+      if (raf && !paused) pause();
+      else play();
+    });
+    resetBtn.addEventListener('click', () => { cancelAnimationFrame(raf); paused = false; start = 0; play(); });
+    paint(reduce ? 0.6 : 0);
+    if (!reduce) {
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { play(); io.disconnect(); }
+      }, { threshold: 0.35 });
+      io.observe(section);
+    }
+  });
+}
+
+/* 页面重绘后自动挂载动画 */
+(function () {
+  if (typeof document === 'undefined') return;
+  function start() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    var run = function () { mountStudyAnimations(app); };
+    new MutationObserver(run).observe(app, { childList: true });
+    run();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
 ;
 /* mobile-nav.js */
 /* 手机端抽屉导航：在窄屏把侧边栏折成顶部栏 + 菜单按钮。 */
@@ -7396,7 +7727,7 @@ function studyVisualIds() { return [...STUDY_VISUALS.keys()]; }
 
 ;
 /* build-info.js */
-if (typeof window !== 'undefined') window.__XUEZHI_BUILD__ = "69f3e9cc3471";
+if (typeof window !== 'undefined') window.__XUEZHI_BUILD__ = "139de1674ab1";
 
 ;
 /* app.js */
@@ -7506,7 +7837,7 @@ function bindQuiz(item,updateReview){
 function showLesson(id,focus=false){
  const l=LESSONS.find(l=>l.id===id);if(!l||(focus&&(!l.mathStudy||l.scope==='later')))return notFound();state.last=id;save();
  const c=COURSES[l.course],list=LESSONS.filter(a=>a.course===l.course&&(!focus||a.scope!=='later')),index=list.indexOf(l),next=list[index+1],prev=list[index-1];
- shell(`<div class="crumb"><a href="#course/${l.course}">← ${escapeHTML(c.title)}</a> / ${escapeHTML(l.chapter)}</div><p class="eyebrow">CONCEPT ${String(index+1).padStart(2,'0')} / ${list.length}</p><h1 style="font-size:32px">${escapeHTML(l.title)}</h1><div class="lesson-layout"><div>${l.mathStudy?mathTabs(l.course,focus?'review':'study'):''}${studyModeToolbar()}${studyVisualHTML(l.id)}${beginnerGuideHTML(l)}${studyDetailHTML(l)}${quizHTML(l)}${mathDailyHTML(l)}<div class="actions">${prev?`<a class="btn secondary" href="#${focus?'math-focus':'lesson'}/${prev.id}">← 上一个概念</a>`:''}<a class="btn" href="#${next?(focus?'math-focus/':'lesson/')+next.id:(focus?'math-review/':'course/')+l.course}">${next?'下一个概念 →':'返回知识地图 →'}</a></div></div>${sidePanel(l,l.prereq)}</div>`,c.title);
+ shell(`<div class="crumb"><a href="#course/${l.course}">← ${escapeHTML(c.title)}</a> / ${escapeHTML(l.chapter)}</div><p class="eyebrow">CONCEPT ${String(index+1).padStart(2,'0')} / ${list.length}</p><h1 style="font-size:32px">${escapeHTML(l.title)}</h1><div class="lesson-layout"><div>${l.mathStudy?mathTabs(l.course,focus?'review':'study'):''}${studyModeToolbar()}${typeof studyAnimationHTML==='function'&&studyAnimationHTML(l.id)?studyAnimationHTML(l.id):studyVisualHTML(l.id)}${beginnerGuideHTML(l)}${studyDetailHTML(l)}${quizHTML(l)}${mathDailyHTML(l)}<div class="actions">${prev?`<a class="btn secondary" href="#${focus?'math-focus':'lesson'}/${prev.id}">← 上一个概念</a>`:''}<a class="btn" href="#${next?(focus?'math-focus/':'lesson/')+next.id:(focus?'math-review/':'course/')+l.course}">${next?'下一个概念 →':'返回知识地图 →'}</a></div></div>${sidePanel(l,l.prereq)}</div>`,c.title);
  bindQuiz(l,bindReview(l));bindMathDaily(l);
 }
 function practice(){
@@ -8181,6 +8512,66 @@ function mathExamPaper(raw) {
   };
   window.addEventListener('hashchange', route);
   route();
+})();
+
+;
+/* nav-compact.js */
+/* 桌面端导航合并：多排栏目标签收成一行，次要入口进“更多练习”，学科切换移到标题旁。 */
+(function () {
+  if (typeof document === 'undefined') return;
+
+  function compact() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    var navs = Array.prototype.slice.call(app.querySelectorAll('nav.course-tabs'));
+    if (navs.length < 2) return;
+
+    var primary = navs[0];
+    var extras = [];
+    var switcher = null;
+
+    navs.slice(1).forEach(function (nav) {
+      var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+      if (!links.length) return;
+      var isSwitch = links.length === 2 && links.every(function (a) { return /高等数学|线性代数/.test(a.textContent); });
+      if (isSwitch && !switcher) { switcher = nav; return; }
+      links.forEach(function (a) { extras.push({ href: a.getAttribute('href'), label: a.textContent.trim(), current: a.getAttribute('aria-current') === 'page' || a.classList.contains('selected') }); });
+      nav.remove();
+    });
+
+    if (extras.length && !primary.querySelector('.nav-more')) {
+      var select = document.createElement('select');
+      select.className = 'nav-more';
+      select.setAttribute('aria-label', '更多练习入口');
+      select.innerHTML = '<option value="">更多练习</option>' + extras.map(function (x) {
+        return '<option value="' + x.href + '"' + (x.current ? ' selected' : '') + '>' + x.label + '</option>';
+      }).join('');
+      select.addEventListener('change', function () { if (select.value) location.hash = select.value.replace(/^#/, ''); });
+      primary.appendChild(select);
+    }
+
+    if (switcher) {
+      var h1 = app.querySelector('h1');
+      if (h1 && !app.querySelector('.course-switch')) {
+        switcher.classList.add('course-switch');
+        if (h1.parentNode) h1.parentNode.insertBefore(switcher, h1.nextSibling);
+      } else {
+        switcher.remove();
+      }
+    }
+  }
+
+  function hook() {
+    var old = window.route;
+    if (typeof old !== 'function') return;
+    window.removeEventListener('hashchange', old);
+    window.route = function () { old(); compact(); };
+    window.addEventListener('hashchange', window.route);
+    window.route();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
+  else hook();
 })();
 
 ;
