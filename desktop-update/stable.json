@@ -1,8 +1,8 @@
 {
-  "version": "2.4.9",
-  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.4.9/xuezhi-2.4.9-windows-x64.zip",
-  "filename": "xuezhi-2.4.9-windows-x64.zip",
-  "size": 335513873,
-  "sha256": "67568e0643ce88b456f52902372e2978e8a5e770240cec5e7065d7e5876fba41",
-  "notes": "修复检查更新连通性与提示；每日一题改用期末原题轮换。"
+  "version": "2.9.7",
+  "downloadUrl": "https://github.com/0100509005/xuezhi-study/releases/download/desktop-v2.9.7/xuezhi-2.9.7-windows-x64.zip",
+  "filename": "xuezhi-2.9.7-windows-x64.zip",
+  "size": 335583931,
+  "sha256": "dda7ef9d8b7146f88a14c79613c3447ea0c9658463b876c5778c51254419ae0f",
+  "notes": "知识学习与难题解析新增 37 个可操作动画：图上可直接拖动、可自动播放、可分步演示，覆盖高数、线代、化学与计算机核心概念。"
 }
